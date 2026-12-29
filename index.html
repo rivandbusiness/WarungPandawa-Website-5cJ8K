@@ -123,11 +123,8 @@
             <p style="margin: 5px 0 0 0; font-size: 12px; opacity: 0.9;">Pilih menu favoritmu & pesan langsung!</p>
         </div>
         
-        <!-- Video Overlay -->
-        <video id="banner-video" 
-               muted playsinline preload="auto" 
-               style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; opacity: 0; transition: opacity 0.5s ease-in-out; pointer-events: none;">
-        </video>
+        <!-- GIF Banner -->
+        <img id="banner-gif" alt="Banner" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; opacity: 0; transition: opacity 0.5s ease-in-out; pointer-events: none;">
     </div>
 
     <div class="category-container">
@@ -1091,73 +1088,14 @@
 
     function tutupModalDetailPesanan() { document.getElementById('modal-detail-pesanan').classList.remove('active'); }
 
-    // === SISTEM BOARD BANNER VIDEO ===
-    let bannerTimer = null;
-    let isVideoReady = false;
-    const bannerVideo = document.getElementById('banner-video');
-
-    // Mendengarkan perubahan URL video dari Dashboard secara Realtime
-    database.ref('settings/banner_video').on('value', (snap) => {
-        const videoUrl = snap.val();
-        
-        if (videoUrl) {
-            bannerVideo.src = videoUrl;
-            bannerVideo.load(); // Optimasi preload (Tahap 5)
-            
-            // Cek jika video sudah siap diputar
-            bannerVideo.oncanplay = () => {
-                isVideoReady = true;
-                mulaiSiklusBanner();
-            };
-            
-            // Fallback jika video rusak/gagal dimuat (Tahap 4)
-            bannerVideo.onerror = () => {
-                isVideoReady = false;
-                bannerVideo.style.opacity = '0';
-                if (bannerTimer) clearInterval(bannerTimer);
-            };
-        } else {
-            // Jika video dihapus dari dashboard
-            isVideoReady = false;
-            bannerVideo.src = "";
-            bannerVideo.style.opacity = '0';
-            if (bannerTimer) clearInterval(bannerTimer);
-        }
+    // === BANNER GIF (dari dashboard, realtime) ===
+    database.ref('settings/banner_gif').on('value', (snap) => {
+        const img = document.getElementById('banner-gif');
+        const url = snap.val();
+        if (url) { img.src = url; img.style.opacity = '1'; }
+        else { img.removeAttribute('src'); img.style.opacity = '0'; }
     });
-
-    // Tahap 3: Timer Siklus 10s Play / 20s Pause
-    function mulaiSiklusBanner() {
-        if (bannerTimer) clearInterval(bannerTimer); // Reset timer jika ada
-        
-        const playVideo = () => {
-            if (!isVideoReady) {
-                bannerVideo.style.opacity = '0';
-                return;
-            }
-            
-            bannerVideo.currentTime = 0; // Mulai dari awal
-            bannerVideo.play().then(() => {
-                bannerVideo.style.opacity = '1'; // Munculkan video overlay
-                
-                // Matikan video setelah 10 detik tayang
-                setTimeout(() => {
-                    bannerVideo.style.opacity = '0'; // Pudar perlahan ke banner asli
-                    setTimeout(() => bannerVideo.pause(), 500); // Pause setelah transisi CSS selesai
-                }, 10000);
-                
-            }).catch(err => {
-                console.log("Autoplay ditolak perangkat:", err);
-                bannerVideo.style.opacity = '0'; // Fallback aman
-            });
-        };
-
-        // Eksekusi langsung ketika user baru masuk
-        playVideo();
-
-        // Ulangi siklus setiap 30 detik
-        bannerTimer = setInterval(playVideo, 30000);
-    }
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a71a37d218c75117',t:'MTc5ODU2MjEyNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a71a37d218c75117',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a71b0e2aed5a3f98',t:'MTc5ODU3MDkwNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a71b0e2aed5a3f98',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>

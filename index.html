@@ -284,6 +284,11 @@
         .btn-checkout { background: #fff !important; color: var(--xmas-red) !important; box-shadow: none !important; }
 
         @media (max-width: 360px) { .menu-media { flex-basis: 82px; height: 82px; } }
+
+        /* ===== PROFIL PELANGGAN (baru) ===== */
+        #modal-profil { background: var(--bg) !important; }
+        #modal-profil .modal-full-header { background: linear-gradient(135deg, #ff6b35, #ff3d7f 60%, #7b2cff) !important; color: #fff !important; padding: 18px 18px !important; border-radius: 0 0 22px 22px; box-shadow: 0 10px 26px #ff3d7f30 !important; }
+        #modal-profil .modal-full-body { padding: 16px 14px 40px !important; }
     </style>
 </head>
 <body>
@@ -422,47 +427,9 @@
 
     <div class="modal-full-body">
         
-        <div id="sec-profil-main">
-            <div class="drawer-item" onclick="bukaSubProfil('pribadi')" style="border-bottom: 1px solid var(--border-color); padding: 16px 12px;">
-                <i class="fa-solid fa-id-card" style="color:var(--primary);"></i>
-                <div style="flex:1;">
-                    <strong>Data Pribadi</strong>
-                    <div style="font-size: 12px; color: var(--text-sub);">Nametag, Bio & Foto Profil</div>
-                </div>
-                <i class="fa-solid fa-chevron-right" style="color:var(--border-color);"></i>
-            </div>
-
-            <div class="drawer-item" onclick="bukaSubProfil('alamat')" style="border-bottom: 1px solid var(--border-color); padding: 16px 12px;">
-                <i class="fa-solid fa-location-dot" style="color:#0EA5E9;"></i>
-                <div style="flex:1;">
-                    <strong>📍 Alamat Saya</strong>
-                    <div style="font-size: 12px; color: var(--text-sub);">Kelola alamat & titik lokasi Peta</div>
-                </div>
-                <i class="fa-solid fa-chevron-right" style="color:var(--border-color);"></i>
-            </div>
-
-            <div class="drawer-item" onclick="bukaSubProfil('pengaturan')" style="border-bottom: 1px solid var(--border-color); padding: 16px 12px;">
-                <i class="fa-solid fa-clock-rotate-left" style="color:#8B5CF6;"></i>
-                <div style="flex:1;">
-                    <strong>📜 Pesanan & Riwayat Saya</strong>
-                    <div style="font-size: 12px; color: var(--text-sub);">Lihat pesanan aktif & transaksi lama</div>
-                </div>
-                <i class="fa-solid fa-chevron-right" style="color:var(--border-color);"></i>
-            </div>
-
-            <div class="drawer-item" onclick="bukaSubProfil('keamanan')" style="padding: 16px 12px;">
-                <i class="fa-solid fa-shield-halved" style="color:#10B981;"></i>
-                <div style="flex:1;">
-                    <strong>Keamanan</strong>
-                    <div style="font-size: 12px; color: var(--text-sub);">Keluar dari akun ini</div>
-                </div>
-                <i class="fa-solid fa-chevron-right" style="color:var(--border-color);"></i>
-            </div>
-        </div>
-
         <div id="sec-profil-pribadi" style="display:none;">
-            <button onclick="bukaSubProfil('main')" style="background:none; border:none; color:var(--primary); font-weight:bold; cursor:pointer; margin-bottom:15px; font-size:14px; display:flex; align-items:center; gap:6px;">
-                <i class="fa-solid fa-arrow-left"></i> Kembali ke Profil
+            <button onclick="tutupModalProfil()" style="background:none; border:none; color:var(--primary); font-weight:bold; cursor:pointer; margin-bottom:15px; font-size:14px; display:flex; align-items:center; gap:6px;">
+                <i class="fa-solid fa-arrow-left"></i> Kembali
             </button>
 
             <div style="background: linear-gradient(135deg, #004e64, #0e7490); border-radius: 16px; padding: 20px; color: white; text-align: center; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); position: relative;">
@@ -504,7 +471,7 @@
         </div>
 
         <div id="sec-profil-alamat" style="display:none;">
-            <button onclick="bukaSubProfil('main')" style="background:none; border:none; color:var(--primary); font-weight:bold; cursor:pointer; margin-bottom:15px; font-size:14px;"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+            <button onclick="tutupModalProfil()" style="background:none; border:none; color:var(--primary); font-weight:bold; cursor:pointer; margin-bottom:15px; font-size:14px;"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
             <div id="daftar-alamat-box"></div>
             <button onclick="bukaFormAlamatBaru()" style="width:100%; margin-top:15px; background:var(--secondary); color:white; border:none; padding:12px; border-radius:8px; font-weight:bold; cursor:pointer;"><i class="fa-solid fa-plus"></i> Tambah Alamat Baru</button>
         </div>
@@ -545,19 +512,12 @@
         </div>
 
         <div id="sec-profil-pengaturan" style="display:none;">
-            <button onclick="bukaSubProfil('main')" style="background:none; border:none; color:var(--primary); font-weight:bold; cursor:pointer; margin-bottom:15px; font-size:14px;"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+            <button onclick="tutupModalProfil()" style="background:none; border:none; color:var(--primary); font-weight:bold; cursor:pointer; margin-bottom:15px; font-size:14px;"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
             <h4 style="margin:0 0 12px 0; color:var(--secondary);"><i class="fa-solid fa-clock-rotate-left"></i> Pesanan & Riwayat Saya</h4>
             <div id="list-riwayat-pesanan"></div>
         </div>
 
-        <div id="sec-profil-keamanan" style="display:none;">
-            <button onclick="bukaSubProfil('main')" style="background:none; border:none; color:var(--primary); font-weight:bold; cursor:pointer; margin-bottom:15px; font-size:14px;"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
-            <div style="background:var(--card-bg); border:1px dashed var(--border-color); border-radius:14px; padding:16px; margin-bottom:20px; text-align:center; color:var(--text-sub); font-size:13px;">
-                <i class="fa-solid fa-clock" style="font-size:20px; margin-bottom:6px;"></i><br>
-                Verifikasi nomor WhatsApp akan segera hadir.
-            </div>
-            <button onclick="konfirmasiLogout()" style="width:100%; background:#ef4444; color:white; border:none; padding:12px; border-radius:8px; font-weight:bold; cursor:pointer;"><i class="fa-solid fa-right-from-bracket"></i> Keluar</button>
-        </div>
+
 
     </div>
 </div>
@@ -677,7 +637,7 @@
 
             actionBox.innerHTML =
                 DRAWER_GROUP('Akun',
-                    DRAWER_ITEM('fa-id-card', '#f97316', 'Profil & Data Pribadi', 'toggleDrawer(); bukaModalProfil();', 'Nametag, bio, foto') +
+                    DRAWER_ITEM('fa-id-card', '#f97316', 'Profil & Data Pribadi', "toggleDrawer(); bukaModalProfil(); bukaSubProfil('pribadi');", 'Nametag, bio, foto') +
                     DRAWER_ITEM('fa-location-dot', '#0ea5e9', 'Alamat Saya', "toggleDrawer(); bukaModalProfil(); bukaSubProfil('alamat');", 'Kelola alamat pengiriman') +
                     DRAWER_ITEM('fa-clock-rotate-left', '#8b5cf6', 'Riwayat Pesanan', "toggleDrawer(); bukaModalProfil(); bukaSubProfil('pengaturan');", 'Pesanan aktif & transaksi lama') +
                     DRAWER_ITEM('fa-star', '#f59e0b', 'Beri Ulasan & Rating', 'toggleDrawer(); bukaModalUlasan();', 'Ceritakan pengalamanmu')
@@ -1357,6 +1317,6 @@
         else { img.removeAttribute('src'); img.style.opacity = '0'; wrap.classList.remove('has-gif'); }
     });
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a71f2ed0c9e49cf3',t:'MTc5ODYxNDE4Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a71f2ed0c9e49cf3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a71f3af779f0900c',t:'MTc5ODYxNDY4NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a71f3af779f0900c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

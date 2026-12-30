@@ -106,13 +106,192 @@
         .commit-ver { font-weight: bold; font-size: 13px; color: var(--primary); display: flex; align-items: center; gap: 6px; }
         .commit-date { font-size: 11px; color: var(--text-sub); }
         .commit-list { margin: 0; padding-left: 18px; font-size: 12px; color: var(--text-main); line-height: 1.5; }
+
+        /* ===== TAMPILAN BARU TOKO ===== */
+        body { background: radial-gradient(1200px 500px at 50% -10%, #ff6b3522, transparent 60%), var(--bg); }
+        .container { max-width: 640px; margin: 0 auto; padding: 14px 14px 120px; }
+        .top-navbar { display:flex; align-items:center; justify-content:space-between; padding: 10px 14px; border-radius: 16px; background: var(--card-bg); border: 1px solid var(--border-color); box-shadow: 0 4px 18px #0002; margin-bottom: 14px; }
+        .brand-logo { font-weight: 800; font-size: 18px; letter-spacing: .2px; }
+        .hamburger-btn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg); color: var(--text-main); cursor: pointer; }
+
+        #banner-wrapper { border-radius: 20px !important; box-shadow: 0 10px 30px #0004; }
+        #banner-wrapper .header { background: linear-gradient(135deg, #ff6b35, #ff3d7f 60%, #7b2cff) !important; border-radius: 20px !important; padding: 26px 20px !important; text-align: left !important; }
+        #banner-wrapper.has-gif .header { background: linear-gradient(0deg, #0009, #0002) !important; }
+        #banner-wrapper .header h1 { font-size: 26px; font-weight: 800; }
+        #banner-wrapper .header p { font-size: 13px !important; opacity: .95 !important; }
+
+        #cari-menu { width: 100%; box-sizing: border-box; padding: 12px 14px 12px 40px; border-radius: 14px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-main); font-size: 14px; margin: 14px 0 10px; background-image: none; }
+        .cari-wrap { position: relative; }
+        .cari-wrap::before { content: "\f002"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-sub); pointer-events: none; }
+
+        .category-container { gap: 10px !important; padding-bottom: 6px !important; scrollbar-width: none; }
+        .category-container::-webkit-scrollbar { display: none; }
+        .cat-btn { border-radius: 999px !important; padding: 9px 16px !important; font-weight: 600 !important; border: 1px solid var(--border-color) !important; white-space: nowrap; }
+        .cat-btn.active { background: linear-gradient(135deg, #ff6b35, #ff3d7f) !important; border-color: transparent !important; color: #fff !important; box-shadow: 0 6px 16px #ff3d7f44; }
+
+        .menu-grid { display: grid !important; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .menu-card { flex-direction: column !important; border-radius: 18px !important; overflow: hidden; border: 1px solid var(--border-color) !important; background: var(--card-bg) !important; box-shadow: 0 6px 18px #0002; padding: 0 !important; transition: transform .15s, box-shadow .15s; }
+        .menu-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px #0003; }
+        .menu-card .menu-img { width: 100% !important; height: 128px !important; object-fit: cover; border-radius: 0 !important; }
+        .menu-card .menu-info { padding: 12px !important; }
+        .menu-card .menu-title { font-size: 15px !important; font-weight: 700; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+        .menu-card .menu-desc { font-size: 12px !important; color: var(--text-sub); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 32px; }
+        .menu-card .menu-price { font-weight: 800; color: #ff6b35; font-size: 14px; white-space: nowrap; }
+        .menu-card .menu-info > div:last-child { flex-wrap: wrap; gap: 8px; }
+        .menu-card .counter-box { border-radius: 999px !important; }
+        .menu-card .btn-qty { width: 28px; height: 28px; border-radius: 50% !important; }
+        .menu-card .counter-box { gap: 6px; }
+        .menu-card.out-of-stock { opacity: .55; }
+        .stok-badge { font-size: 11px !important; padding: 3px 8px !important; border-radius: 999px !important; }
+
+        .cart-bar { left: 50% !important; transform: translateX(-50%) !important; bottom: 12px !important; width: calc(100% - 24px) !important; max-width: 616px; box-sizing: border-box; border-radius: 18px !important; background: linear-gradient(135deg, #1f2a44, #2a1f44) !important; box-shadow: 0 14px 36px #0007 !important; padding: 12px 14px !important; border: 1px solid #ffffff14 !important; }
+        .btn-checkout { border-radius: 999px !important; padding: 11px 18px !important; background: linear-gradient(135deg, #ff6b35, #ff3d7f) !important; box-shadow: 0 6px 16px #ff3d7f55; }
+
+        .drawer-item { border-radius: 14px; }
+        @media (max-width: 380px) { .menu-grid { grid-template-columns: 1fr; } }
+
+        /* ===== MENU SAMPING BARU ===== */
+        .drawer-content { width: min(300px, 84vw) !important; right: calc(-1 * min(300px, 84vw) - 20px) !important; padding: 0 !important; background: var(--card-bg) !important; border-left: 1px solid var(--border-color); box-shadow: -12px 0 40px #0006 !important; overflow-y: auto; }
+        .drawer-content.active { right: 0 !important; }
+        .drawer-top { display:flex; align-items:center; justify-content:space-between; padding: 18px 18px 10px; }
+        .drawer-title { font-size: 18px; font-weight: 800; letter-spacing: .3px; }
+        .drawer-close { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-color); background: var(--bg); color: var(--text-main); cursor: pointer; }
+
+        .drawer-profile { margin: 6px 14px 16px; padding: 20px 14px 18px; border-radius: 18px; text-align: center; background: linear-gradient(135deg, #ff6b35, #ff3d7f 60%, #7b2cff); color: #fff; box-shadow: 0 10px 26px #ff3d7f40; }
+        .drawer-avatar-ring { width: 74px; height: 74px; margin: 0 auto 10px; border-radius: 50%; padding: 3px; background: #ffffff; box-shadow: 0 0 0 3px #ffffff44; }
+        .drawer-avatar, .drawer-avatar-initial { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: none; align-items: center; justify-content: center; }
+        .drawer-avatar-initial { display: flex; background: #1f2a44; color: #fff; font-size: 26px; font-weight: 800; }
+        .drawer-name { font-weight: 800; font-size: 16px; }
+        .drawer-email { font-size: 12px; opacity: .9; margin-top: 2px; word-break: break-all; }
+
+        .drawer-nav { padding: 0 10px; }
+        .drawer-group { margin-bottom: 14px; }
+        .drawer-group-title { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--text-sub); padding: 0 10px 6px; }
+        .drawer-link { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px; border: none; border-radius: 14px; background: transparent; color: var(--text-main); cursor: pointer; text-align: left; font: inherit; }
+        .drawer-link:hover, .drawer-link:active { background: var(--bg); }
+        .drawer-ico { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px; }
+        .drawer-lbl { flex: 1; display: flex; flex-direction: column; font-weight: 700; font-size: 14px; line-height: 1.25; }
+        .drawer-lbl small { font-weight: 500; font-size: 11px; color: var(--text-sub); margin-top: 2px; }
+        .drawer-chev { font-size: 11px; color: var(--text-sub); opacity: .6; }
+
+        .drawer-login { width: calc(100% - 20px); margin: 0 10px 14px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px; border-radius: 14px; border: 1px solid var(--border-color); background: #fff; color: #1e293b; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px #0002; }
+        .drawer-foot { margin-top: auto; padding: 16px; text-align: center; font-size: 11px; color: var(--text-sub); }
+
+        /* ===== PENGATURAN BARU ===== */
+        .set-modal { background: var(--bg) !important; }
+        .set-head { display:flex; justify-content:space-between; align-items:center; padding: 20px 20px 22px; background: linear-gradient(135deg, #ff6b35, #ff3d7f 60%, #7b2cff); color:#fff; border-radius: 0 0 22px 22px; box-shadow: 0 10px 26px #ff3d7f30; }
+        .set-title { font-size: 19px; font-weight: 800; display:flex; align-items:center; gap:10px; }
+        .set-sub { font-size: 12px; opacity: .9; margin-top: 3px; }
+        .set-close { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #ffffff55; background: #ffffff22; color:#fff; cursor:pointer; font-size: 16px; }
+        .set-body { padding: 18px 16px 40px; max-width: 600px; }
+        .set-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 18px; padding: 16px; margin-bottom: 16px; box-shadow: 0 4px 16px #0001; }
+        .set-sec-title { display:flex; align-items:center; gap:8px; font-weight: 800; font-size: 14px; color: var(--text-main); margin-bottom: 14px; }
+        .set-sec-title i { color: #ff6b35; }
+        .set-badge { margin-left: auto; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #10b9811f; color: #10b981; }
+        .set-hint { font-size: 12px; color: var(--text-sub); margin-top: 10px; }
+
+        .th-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .th-tile { border: 2px solid var(--border-color); background: var(--bg); border-radius: 14px; padding: 8px 8px 10px; cursor: pointer; color: var(--text-main); font: inherit; text-align: center; transition: .15s; }
+        .th-tile.active { border-color: #ff6b35; box-shadow: 0 0 0 3px #ff6b3526; }
+        .th-prev { display:block; height: 58px; border-radius: 10px; padding: 9px 8px; margin-bottom: 8px; position: relative; overflow: hidden; border: 1px solid #0001; }
+        .th-prev-light { background: #ffffff; }
+        .th-prev-dark { background: #1e293b; }
+        .th-prev-auto { background: linear-gradient(90deg, #ffffff 50%, #1e293b 50%); }
+        .th-bar { display:block; height: 6px; border-radius: 4px; background: #ff6b35; width: 70%; margin-bottom: 6px; }
+        .th-bar.short { width: 45%; background: #94a3b8; }
+        .th-dot { position:absolute; right: 8px; bottom: 8px; width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg,#ff6b35,#ff3d7f); }
+        .th-name { font-size: 12px; font-weight: 700; display:flex; align-items:center; justify-content:center; gap:6px; }
+
+        .tl { position: relative; padding-left: 22px; }
+        .tl::before { content:""; position:absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--border-color); border-radius: 2px; }
+        .tl-item { position: relative; padding-bottom: 18px; }
+        .tl-item:last-child { padding-bottom: 0; }
+        .tl-dot { position:absolute; left: -22px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--card-bg); border: 3px solid #ff6b35; box-sizing: border-box; }
+        .tl-item:first-child .tl-dot { background: #ff6b35; box-shadow: 0 0 0 4px #ff6b3530; }
+        .tl-head { display:flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 10px; margin-bottom: 6px; }
+        .tl-ver { font-weight: 800; font-size: 13px; color: var(--text-main); }
+        .tl-date { font-size: 11px; color: var(--text-sub); }
+        .tl-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--text-sub); line-height: 1.6; }
+        .tl-list b { color: var(--text-main); }
+        .tl-item:first-child .tl-list { color: var(--text-main); }
+
+        /* ===== TEMA NATAL & TAHUN BARU ===== */
+        :root { --xmas-red:#c8102e; --xmas-green:#0b7a3b; --xmas-gold:#f5c451; }
+        body { background:
+            radial-gradient(circle at 20% 0%, #ffffff12 0 1px, transparent 2px) 0 0/26px 26px,
+            linear-gradient(180deg, #0f2a1d 0%, #0b1f16 60%, #0a1812 100%) !important;
+            color: #f7f3e8; }
+        body:not(.dark-mode) { background:
+            radial-gradient(circle at 20% 0%, #c8102e0d 0 1px, transparent 2px) 0 0/26px 26px,
+            linear-gradient(180deg, #fff4e6 0%, #f7efe2 100%) !important; color: #2a1d17; }
+        :root { --bg: #0b1f16; --card-bg: #14302322; }
+        body:not(.dark-mode) { --bg: #f7efe2; --card-bg: #ffffff; --text-main:#2a1d17; --text-sub:#7a6a5f; --border-color:#ecd9c4; }
+        body.dark-mode { --bg:#0b1f16; --card-bg:#153024; --text-main:#f7f3e8; --text-sub:#a9bfb2; --border-color:#25513c; }
+
+        .xmas-snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+        .xmas-snow span { position: absolute; top: -20px; color: #ffffff; text-shadow: 0 0 6px #fff8;
+        body:not(.dark-mode) .xmas-snow span { color: #9fb5ff; text-shadow: none; } animation-name: xmasFall; animation-timing-function: linear; animation-iteration-count: infinite; }
+        @keyframes xmasFall { to { transform: translateY(110vh) rotate(360deg); } }
+        .container { position: relative; z-index: 1; }
+
+        .top-navbar { background: linear-gradient(90deg, var(--xmas-red), #a00d24 50%, var(--xmas-green)) !important; border: none !important; border-radius: 16px !important; box-shadow: 0 6px 20px #0006 !important; }
+        .top-navbar .brand-logo { color: #fff !important; }
+        .top-navbar .brand-logo i { color: var(--xmas-gold) !important; }
+        .hamburger-btn { background: #ffffff26 !important; color: #fff !important; border: 1px solid #ffffff40 !important; }
+
+        #banner-wrapper .header { background: linear-gradient(135deg, #a00d24 0%, #c8102e 45%, #0b7a3b 100%) !important; border: 2px solid var(--xmas-gold) !important; box-shadow: 0 10px 30px #0008 !important; position: relative; overflow: hidden; }
+        #banner-wrapper .header::after { content:""; position:absolute; left:0; right:0; bottom:0; height:10px; background: radial-gradient(circle, #fff 3px, transparent 3.5px) 0 0/22px 10px repeat-x, linear-gradient(90deg, transparent, transparent); opacity:.85; }
+        #banner-wrapper .header h1 { color: var(--xmas-gold) !important; text-shadow: 0 2px 10px #0008; display:flex; align-items:center; gap:10px; }
+        #banner-wrapper .header h1 i { color: #fff; font-size: 22px; }
+        #banner-wrapper .header p { color: #fff !important; }
+        #banner-wrapper.has-gif .header { background: linear-gradient(0deg, #0009, #0002) !important; }
+
+        #cari-menu { background: var(--card-bg) !important; border: 2px solid var(--border-color) !important; }
+        #cari-menu:focus { outline: none; border-color: var(--xmas-green) !important; box-shadow: 0 0 0 3px #0b7a3b33; }
+        .cari-wrap::before { color: var(--xmas-green) !important; }
+
+        .cat-btn { background: var(--card-bg) !important; color: var(--text-main) !important; border: 2px solid var(--border-color) !important; }
+        .cat-btn.active { background: linear-gradient(135deg, var(--xmas-red), var(--xmas-green)) !important; color: #fff !important; border-color: var(--xmas-gold) !important; box-shadow: 0 6px 16px #0b7a3b55 !important; }
+
+        /* ----- Kartu menu: gambar | judul+harga | deskripsi | tombol ----- */
+        .menu-grid { display: flex !important; flex-direction: column; gap: 12px !important; }
+        .menu-card { display: flex !important; flex-direction: row !important; align-items: stretch; gap: 12px; padding: 10px !important; border-radius: 18px !important; border: 1px solid var(--border-color) !important; border-left: 4px solid var(--xmas-red) !important; background: var(--card-bg) !important; box-shadow: 0 6px 18px #0003 !important; transform: none !important; }
+        .menu-card:hover { transform: none !important; box-shadow: 0 10px 24px #0005 !important; }
+        .menu-media { position: relative; flex: 0 0 96px; height: 96px; border-radius: 14px; overflow: hidden; }
+        .menu-card .menu-img { width: 100% !important; height: 100% !important; border-radius: 0 !important; object-fit: cover; display:block; }
+        .stok-tag { position:absolute; left:6px; top:6px; background: var(--xmas-red); color:#fff; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 999px; }
+        .menu-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 0 !important; }
+        .menu-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+        .menu-card .menu-title { font-size: 15px !important; font-weight: 800 !important; margin: 0; line-height: 1.25; color: var(--text-main); display: block !important; }
+        .menu-card .menu-price { font-size: 14px !important; font-weight: 800 !important; color: var(--xmas-red) !important; white-space: nowrap; flex-shrink: 0; }
+        body.dark-mode .menu-card .menu-price { color: var(--xmas-gold) !important; }
+        .menu-card .menu-desc { margin: 0; font-size: 12px !important; color: var(--text-sub); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 0; }
+        .menu-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .stok-info { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+        .stok-info.stok-ready { background: #0b7a3b1f; color: var(--xmas-green); }
+        body.dark-mode .stok-info.stok-ready { color: #7ee2a8; }
+        .stok-info.stok-empty { background: #c8102e1f; color: var(--xmas-red); }
+        .counter-box { display: flex; align-items: center; gap: 8px; background: transparent !important; border: 1px solid var(--border-color) !important; border-radius: 999px !important; padding: 3px !important; }
+        .btn-qty { width: 30px !important; height: 30px !important; border-radius: 50% !important; border: none !important; background: var(--xmas-green) !important; color: #fff !important; font-weight: 800 !important; font-size: 16px !important; cursor: pointer; }
+        .btn-qty:disabled { background: var(--border-color) !important; color: var(--text-sub) !important; cursor: not-allowed; }
+        .qty-val { min-width: 18px; text-align: center; font-weight: 800; color: var(--text-main); }
+        .menu-card.out-of-stock { opacity: .6; }
+        .menu-card.out-of-stock .menu-media img { filter: grayscale(.8); }
+
+        .cart-bar { background: linear-gradient(135deg, var(--xmas-red), #7a0a1c 50%, var(--xmas-green)) !important; border: 1px solid var(--xmas-gold) !important; box-shadow: 0 14px 36px #0008 !important; }
+        .cart-bar span { color: #fff !important; }
+        #cart-total { color: var(--xmas-gold) !important; }
+        .btn-checkout { background: #fff !important; color: var(--xmas-red) !important; box-shadow: none !important; }
+
+        @media (max-width: 360px) { .menu-media { flex-basis: 82px; height: 82px; } }
     </style>
 </head>
 <body>
+<div class="xmas-snow" aria-hidden="true"><span style="left:41%; animation-duration:11s; animation-delay:-12s; font-size:8px; opacity:0.53;">&#10053;</span><span style="left:68%; animation-duration:10s; animation-delay:-11s; font-size:8px; opacity:0.91;">&#10053;</span><span style="left:27%; animation-duration:9s; animation-delay:-2s; font-size:14px; opacity:0.69;">&#10053;</span><span style="left:30%; animation-duration:10s; animation-delay:-17s; font-size:14px; opacity:0.53;">&#10053;</span><span style="left:72%; animation-duration:10s; animation-delay:-7s; font-size:8px; opacity:0.76;">&#10053;</span><span style="left:50%; animation-duration:9s; animation-delay:-7s; font-size:8px; opacity:0.75;">&#10053;</span><span style="left:17%; animation-duration:13s; animation-delay:-13s; font-size:10px; opacity:0.74;">&#10053;</span><span style="left:73%; animation-duration:13s; animation-delay:-17s; font-size:10px; opacity:0.55;">&#10053;</span><span style="left:73%; animation-duration:12s; animation-delay:-11s; font-size:9px; opacity:0.75;">&#10053;</span><span style="left:8%; animation-duration:18s; animation-delay:-1s; font-size:11px; opacity:0.72;">&#10053;</span><span style="left:68%; animation-duration:15s; animation-delay:-10s; font-size:15px; opacity:0.76;">&#10053;</span><span style="left:58%; animation-duration:14s; animation-delay:-9s; font-size:11px; opacity:0.86;">&#10053;</span><span style="left:89%; animation-duration:12s; animation-delay:-2s; font-size:12px; opacity:0.74;">&#10053;</span><span style="left:43%; animation-duration:16s; animation-delay:-9s; font-size:9px; opacity:0.55;">&#10053;</span><span style="left:53%; animation-duration:11s; animation-delay:-10s; font-size:10px; opacity:0.92;">&#10053;</span><span style="left:53%; animation-duration:9s; animation-delay:-2s; font-size:16px; opacity:0.76;">&#10053;</span></div>
 
 <div class="container">
     <div class="top-navbar">
-        <div class="brand-logo"><i class="fa-solid fa-utensils" style="color:var(--primary);"></i> RivandCronz</div>
+        <div class="brand-logo"><i class="fa-solid fa-utensils" style="color:#ff6b35;"></i> RivandCronz</div>
         <button class="hamburger-btn" onclick="toggleDrawer()"><i class="fa-solid fa-bars"></i></button>
     </div>
 
@@ -121,13 +300,15 @@
         
         <!-- Banner Asli (Fallback Utama) -->
         <div class="header" style="margin-bottom: 0; position: relative; z-index: 1;">
-            <h1>Daftar Menu</h1>
-            <p style="margin: 5px 0 0 0; font-size: 12px; opacity: 0.9;">Pilih menu favoritmu & pesan langsung!</p>
+            <h1><i class="fa-solid fa-tree"></i> Daftar Menu</h1>
+            <p style="margin: 5px 0 0 0; font-size: 12px; opacity: 0.95;">Selamat Natal &amp; Tahun Baru! Pilih menu favoritmu dan pesan langsung.</p>
         </div>
         
         <!-- GIF Banner -->
         <img id="banner-gif" alt="Banner" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; opacity: 0; transition: opacity 0.5s ease-in-out; pointer-events: none;">
     </div>
+
+    <div class="cari-wrap"><input id="cari-menu" type="search" placeholder="Cari menu favoritmu..." oninput="cariMenuLive(this.value)"></div>
 
     <div class="category-container">
         <button class="cat-btn active" onclick="filterKategori('semua', this)">✨ Semua</button>
@@ -149,92 +330,90 @@
     <button class="btn-checkout" onclick="prosesPesanan()"><i class="fa-solid fa-cart-shopping"></i> Pesan Sekarang</button>
 </div>
 
-<!-- Drawer Menu Utama Clean UI -->
+<!-- Menu samping (drawer) -->
 <div id="drawer-overlay" class="drawer-overlay" onclick="toggleDrawer()"></div>
-<div id="drawer-content" class="drawer-content">
-    <div class="drawer-header">
-        <strong style="font-size:15px;"><i class="fa-solid fa-bars"></i> Menu Utama</strong>
-        <i class="fa-solid fa-xmark" style="cursor:pointer; font-size:18px;" onclick="toggleDrawer()"></i>
+<aside id="drawer-content" class="drawer-content">
+    <div class="drawer-top">
+        <span class="drawer-title">Menu</span>
+        <button class="drawer-close" onclick="toggleDrawer()" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
     </div>
 
-    <div class="user-box">
-        <img id="drawer-user-img" class="user-avatar" src="">
-        <div id="drawer-user-name" style="font-weight:bold; font-size:14px;">Tamu</div>
-        <div id="drawer-user-email" style="font-size:11px; color:var(--text-sub);">Belum Masuk</div>
+    <div class="drawer-profile">
+        <div class="drawer-avatar-ring">
+            <img id="drawer-user-img" class="drawer-avatar" src="" alt="">
+            <span id="drawer-avatar-initial" class="drawer-avatar-initial"><i class="fa-solid fa-user"></i></span>
+        </div>
+        <div id="drawer-user-name" class="drawer-name">Tamu</div>
+        <div id="drawer-user-email" class="drawer-email">Silakan masuk untuk pesanan</div>
     </div>
 
-    <div id="drawer-actions"></div>
-</div>
+    <div id="drawer-actions" class="drawer-nav"></div>
+
+    <div class="drawer-foot">RivandCronz &middot; v1.2.0</div>
+</aside>
 
 <!-- Modal Pengaturan (Tema & Last Update Changelog) -->
-<div id="modal-pengaturan" class="modal-full-container">
-    <div class="modal-full-header">
-        <strong style="font-size: 16px;"><i class="fa-solid fa-gear"></i> Pengaturan</strong>
-        <i class="fa-solid fa-xmark" style="cursor: pointer; font-size: 20px;" onclick="tutupModalPengaturan()"></i>
-    </div>
-    <div class="modal-full-body">
-        
-        <!-- Setting Tema -->
-        <div style="background: var(--bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px; margin-bottom: 20px;">
-            <label style="font-weight: bold; font-size: 13px; color: var(--text-main); display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
-                <i class="fa-solid fa-palette" style="color:var(--primary);"></i> Mode Tampilan Tema
-            </label>
-            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
-                <button id="btn-theme-light" onclick="setTheme('light')" class="cat-btn" style="text-align: center; padding: 10px;"><i class="fa-solid fa-sun"></i> Light</button>
-                <button id="btn-theme-dark" onclick="setTheme('dark')" class="cat-btn" style="text-align: center; padding: 10px;"><i class="fa-solid fa-moon"></i> Dark</button>
-                <button id="btn-theme-auto" onclick="setTheme('auto')" class="cat-btn" style="text-align: center; padding: 10px;"><i class="fa-solid fa-mobile-screen"></i> Auto (HP)</button>
-            </div>
-        </div>
-
-        <!-- Last Update Log (GitHub Style) -->
+<div id="modal-pengaturan" class="modal-full-container set-modal">
+    <div class="set-head">
         <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                <strong style="font-size: 14px; color: var(--text-main); display: flex; align-items: center; gap: 8px;">
-                    <i class="fa-solid fa-code-commit" style="color:#10B981;"></i> Catatan Pembaruan (Last Update)
-                </strong>
-                <span style="font-size: 11px; background: rgba(16, 185, 129, 0.15); color: #10B981; padding: 2px 8px; border-radius: 12px; font-weight: bold;">v1.2.0</span>
-            </div>
+            <div class="set-title"><i class="fa-solid fa-gear"></i> Pengaturan</div>
+            <div class="set-sub">Atur tampilan dan lihat perubahan terbaru</div>
+        </div>
+        <button class="set-close" onclick="tutupModalPengaturan()" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+    </div>
 
-            <div id="github-changelog-container">
-                <div class="commit-card">
-                    <div class="commit-header">
-                        <span class="commit-ver"><i class="fa-solid fa-tag"></i> v1.2.0 - Stock & UI Upgrade</span>
-                        <span class="commit-date">26 Ags 2026</span>
-                    </div>
-                    <ul class="commit-list">
-                        <li><b>Auto Stock Indicator:</b> Menu pudar otomatis saat stok dari admin habis (`0`).</li>
+    <div class="modal-full-body set-body">
+        <section class="set-card">
+            <div class="set-sec-title"><i class="fa-solid fa-palette"></i> Mode Tampilan</div>
+            <div class="th-grid">
+                <button id="btn-theme-light" class="th-tile" onclick="setTheme('light')">
+                    <span class="th-prev th-prev-light"><span class="th-bar"></span><span class="th-bar short"></span><span class="th-dot"></span></span>
+                    <span class="th-name"><i class="fa-solid fa-sun"></i> Terang</span>
+                </button>
+                <button id="btn-theme-dark" class="th-tile" onclick="setTheme('dark')">
+                    <span class="th-prev th-prev-dark"><span class="th-bar"></span><span class="th-bar short"></span><span class="th-dot"></span></span>
+                    <span class="th-name"><i class="fa-solid fa-moon"></i> Gelap</span>
+                </button>
+                <button id="btn-theme-auto" class="th-tile" onclick="setTheme('auto')">
+                    <span class="th-prev th-prev-auto"><span class="th-bar"></span><span class="th-bar short"></span><span class="th-dot"></span></span>
+                    <span class="th-name"><i class="fa-solid fa-mobile-screen"></i> Otomatis</span>
+                </button>
+            </div>
+            <div class="set-hint">Otomatis mengikuti pengaturan gelap/terang di HP kamu.</div>
+        </section>
+
+        <section class="set-card">
+            <div class="set-sec-title"><i class="fa-solid fa-code-commit"></i> Catatan Pembaruan <span class="set-badge">v1.2.0</span></div>
+            <div class="tl">
+                <div class="tl-item">
+                    <span class="tl-dot"></span>
+                    <div class="tl-head"><span class="tl-ver">v1.2.0 &middot; Stock &amp; UI Upgrade</span><span class="tl-date">26 Ags 2026</span></div>
+                    <ul class="tl-list">
+                        <li><b>Auto Stock Indicator:</b> Menu pudar otomatis saat stok dari admin habis (<code>0</code>).</li>
                         <li><b>Realtime Stock Deduction:</b> Stok Firebase berkurang otomatis begitu pesanan berhasil dikirim.</li>
-                        <li><b>Clean Settings Menu:</b> Pembaruan tampilan menu pengaturan & integrasi Catatan Update (Changelog).</li>
+                        <li><b>Clean Settings Menu:</b> Pembaruan tampilan menu pengaturan &amp; integrasi Catatan Update (Changelog).</li>
                     </ul>
                 </div>
-
-                <div class="commit-card">
-                    <div class="commit-header">
-                        <span class="commit-ver"><i class="fa-solid fa-tag"></i> v1.1.0 - GPS Map & Address System</span>
-                        <span class="commit-date">24 Ags 2026</span>
-                    </div>
-                    <ul class="commit-list">
+                <div class="tl-item">
+                    <span class="tl-dot"></span>
+                    <div class="tl-head"><span class="tl-ver">v1.1.0 &middot; GPS Map &amp; Address System</span><span class="tl-date">24 Ags 2026</span></div>
+                    <ul class="tl-list">
                         <li>Integrasi Peta Interaktif OpenStreetMap/Leaflet untuk penentuan titik lokasi presisi.</li>
                         <li>Manajemen banyak alamat pengiriman per pelanggan.</li>
                     </ul>
                 </div>
-
-                <div class="commit-card">
-                    <div class="commit-header">
-                        <span class="commit-ver"><i class="fa-solid fa-tag"></i> v1.0.0 - Initial Release</span>
-                        <span class="commit-date">20 Ags 2026</span>
-                    </div>
-                    <ul class="commit-list">
+                <div class="tl-item">
+                    <span class="tl-dot"></span>
+                    <div class="tl-head"><span class="tl-ver">v1.0.0 &middot; Initial Release</span><span class="tl-date">20 Ags 2026</span></div>
+                    <ul class="tl-list">
                         <li>Peluncuran resmi sistem pemesanan online RivandCronz.</li>
                     </ul>
                 </div>
             </div>
-        </div>
-
+        </section>
     </div>
 </div>
 
-<!-- Modal Profil FULLSCREEN -->
 <div id="modal-profil" class="modal-full-container">
     <div class="modal-full-header">
         <strong style="font-size: 16px;"><i class="fa-solid fa-user-gear"></i> Profil Pelanggan</strong>
@@ -274,8 +453,8 @@
             <div class="drawer-item" onclick="bukaSubProfil('keamanan')" style="padding: 16px 12px;">
                 <i class="fa-solid fa-shield-halved" style="color:#10B981;"></i>
                 <div style="flex:1;">
-                    <strong>🔒 Keamanan</strong>
-                    <div style="font-size: 12px; color: var(--text-sub);">Verifikasi OTP WhatsApp/SMS & Logout</div>
+                    <strong>Keamanan</strong>
+                    <div style="font-size: 12px; color: var(--text-sub);">Keluar dari akun ini</div>
                 </div>
                 <i class="fa-solid fa-chevron-right" style="color:var(--border-color);"></i>
             </div>
@@ -373,11 +552,9 @@
 
         <div id="sec-profil-keamanan" style="display:none;">
             <button onclick="bukaSubProfil('main')" style="background:none; border:none; color:var(--primary); font-weight:bold; cursor:pointer; margin-bottom:15px; font-size:14px;"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
-            <div style="background:var(--bg); border:1px solid var(--border-color); border-radius:12px; padding:15px; margin-bottom:20px;">
-                <div style="font-size:13px; font-weight:bold;">Verifikasi No HP / WA:</div>
-                <div id="status-otp" style="font-size:13px; color:#ef4444; font-weight:bold; margin:6px 0 12px 0;">❌ Belum Terverifikasi OTP</div>
-                <div class="prof-field"><label>Nomor WhatsApp:</label><input id="p-hp" type="tel" placeholder="08xxxxxxxxxx" class="checkout-input"></div>
-                <button id="btn-kirim-otp" onclick="mintaOTPReal()" style="width:100%; background:#10B981; color:white; border:none; padding:10px; border-radius:8px; font-weight:bold; font-size:13px; cursor:pointer;">Kirim OTP</button>
+            <div style="background:var(--card-bg); border:1px dashed var(--border-color); border-radius:14px; padding:16px; margin-bottom:20px; text-align:center; color:var(--text-sub); font-size:13px;">
+                <i class="fa-solid fa-clock" style="font-size:20px; margin-bottom:6px;"></i><br>
+                Verifikasi nomor WhatsApp akan segera hadir.
             </div>
             <button onclick="konfirmasiLogout()" style="width:100%; background:#ef4444; color:white; border:none; padding:12px; border-radius:8px; font-weight:bold; cursor:pointer;"><i class="fa-solid fa-right-from-bracket"></i> Keluar</button>
         </div>
@@ -421,6 +598,7 @@
     const database = firebase.database();
     const auth = firebase.auth();
 
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
     let semuaMenuData = {};
     let keranjang = {}; 
     let kategoriAktif = 'semua';
@@ -476,38 +654,50 @@
     function tutupModalPengaturan() { document.getElementById('modal-pengaturan').classList.remove('active'); }
 
     // RENDER MENU DRAWER DENGAN STYLE CLEAN
+    // RENDER MENU DRAWER (tampilan baru)
+    const DRAWER_ITEM = (icon, warna, label, aksi, sub) => `
+        <button class="drawer-link" onclick="${aksi}">
+            <span class="drawer-ico" style="background:${warna}1a; color:${warna};"><i class="fa-solid ${icon}"></i></span>
+            <span class="drawer-lbl">${label}${sub ? `<small>${sub}</small>` : ''}</span>
+            <i class="fa-solid fa-chevron-right drawer-chev"></i>
+        </button>`;
+    const DRAWER_GROUP = (judul, isi) => `<div class="drawer-group"><div class="drawer-group-title">${judul}</div>${isi}</div>`;
+
     auth.onAuthStateChanged((user) => {
         const actionBox = document.getElementById('drawer-actions');
+        const img = document.getElementById('drawer-user-img');
+        const ini = document.getElementById('drawer-avatar-initial');
         if (user) {
-            document.getElementById('drawer-user-img').src = user.photoURL || 'https://via.placeholder.com/60';
-            document.getElementById('drawer-user-img').style.display = 'block';
-            document.getElementById('drawer-user-name').innerText = user.displayName;
-            document.getElementById('drawer-user-email').innerText = user.email;
+            img.src = user.photoURL || '';
+            img.style.display = user.photoURL ? 'block' : 'none';
+            ini.style.display = user.photoURL ? 'none' : 'flex';
+            ini.innerHTML = user.photoURL ? '' : esc((user.displayName || user.email || 'P').charAt(0).toUpperCase());
+            document.getElementById('drawer-user-name').innerText = user.displayName || 'Pelanggan';
+            document.getElementById('drawer-user-email').innerText = user.email || '';
 
-            actionBox.innerHTML = `
-                <button class="drawer-item" onclick="toggleDrawer(); bukaModalProfil();">
-                    <i class="fa-solid fa-circle-user" style="color:var(--primary);"></i> Profil Pelanggan
-                </button>
-                <button class="drawer-item" onclick="toggleDrawer(); bukaModalPengaturan();">
-                    <i class="fa-solid fa-gear" style="color:#6366f1;"></i> Pengaturan
-                </button>
-                <button class="drawer-item" onclick="toggleDrawer(); bukaModalUlasan();">
-                    <i class="fa-solid fa-star" style="color:#f59e0b;"></i> Beri Ulasan & Rating
-                </button>
-            `;
+            actionBox.innerHTML =
+                DRAWER_GROUP('Akun',
+                    DRAWER_ITEM('fa-id-card', '#f97316', 'Profil & Data Pribadi', 'toggleDrawer(); bukaModalProfil();', 'Nametag, bio, foto') +
+                    DRAWER_ITEM('fa-location-dot', '#0ea5e9', 'Alamat Saya', "toggleDrawer(); bukaModalProfil(); bukaSubProfil('alamat');", 'Kelola alamat pengiriman') +
+                    DRAWER_ITEM('fa-clock-rotate-left', '#8b5cf6', 'Riwayat Pesanan', "toggleDrawer(); bukaModalProfil(); bukaSubProfil('pengaturan');", 'Pesanan aktif & transaksi lama') +
+                    DRAWER_ITEM('fa-star', '#f59e0b', 'Beri Ulasan & Rating', 'toggleDrawer(); bukaModalUlasan();', 'Ceritakan pengalamanmu')
+                ) +
+                DRAWER_GROUP('Aplikasi',
+                    DRAWER_ITEM('fa-gear', '#6366f1', 'Pengaturan', 'toggleDrawer(); bukaModalPengaturan();', 'Tema & catatan pembaruan') +
+                    DRAWER_ITEM('fa-right-from-bracket', '#ef4444', 'Keluar', 'konfirmasiLogout();', '')
+                );
         } else {
-            document.getElementById('drawer-user-img').style.display = 'none';
+            img.style.display = 'none';
+            ini.style.display = 'flex';
+            ini.innerHTML = '<i class="fa-solid fa-user"></i>';
             document.getElementById('drawer-user-name').innerText = 'Tamu';
-            document.getElementById('drawer-user-email').innerText = 'Silakan masuk untuk pesanan';
+            document.getElementById('drawer-user-email').innerText = 'Masuk untuk pesan & simpan riwayat';
 
-            actionBox.innerHTML = `
-                <button class="drawer-item" onclick="loginGoogle()">
-                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18"> Masuk Google
-                </button>
-                <button class="drawer-item" onclick="toggleDrawer(); bukaModalPengaturan();">
-                    <i class="fa-solid fa-gear" style="color:#6366f1;"></i> Pengaturan
-                </button>
-            `;
+            actionBox.innerHTML =
+                `<button class="drawer-login" onclick="loginGoogle()"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" alt=""> Masuk dengan Google</button>` +
+                DRAWER_GROUP('Aplikasi',
+                    DRAWER_ITEM('fa-gear', '#6366f1', 'Pengaturan', 'toggleDrawer(); bukaModalPengaturan();', 'Tema & catatan pembaruan')
+                );
         }
     });
 
@@ -583,12 +773,6 @@
             document.getElementById('p-avatar-preview').src = photoSrc;
             tempAvatarUrl = photoSrc;
 
-            if (val.hp) document.getElementById('p-hp').value = val.hp;
-            if (val.isHpVerified) {
-                document.getElementById('status-otp').innerHTML = `<span style="color:#10B981;">✅ Terverifikasi OTP</span>`;
-                document.getElementById('btn-kirim-otp').style.display = 'none';
-                document.getElementById('p-hp').disabled = true;
-            }
 
             userAlamatList = val.alamat_list || {};
             renderDaftarAlamat(userAlamatList);
@@ -797,14 +981,63 @@
     }
     function tutupPetaPicker() { document.getElementById('map-modal').style.display = 'none'; }
 
-    function mintaOTPReal() { document.getElementById('status-otp').innerHTML = `<span style="color:#10B981;">✅ Terverifikasi OTP</span>`; }
     function konfirmasiLogout() { auth.signOut().then(() => tutupModalProfil()); }
-    function bukaModalUlasan() { Swal.fire('Ulasan', 'Fitur ulasan transaksi.', 'info'); }
+    function bukaModalUlasan() {
+        const user = auth.currentUser;
+        if (!user) return Swal.fire({ title: 'Belum Login', text: 'Masuk dulu untuk memberi ulasan.', icon: 'info' });
+        database.ref('pesanan').orderByChild('userId').equalTo(user.uid).once('value', (snap) => {
+            const selesai = Object.values(snap.val() || {}).filter(o => o.status === 'Selesai' || o.status === 'Lunas');
+            if (selesai.length === 0) {
+                return Swal.fire({ title: 'Belum Bisa Ulasan', text: 'Ulasan bisa diisi setelah pesananmu selesai.', icon: 'info' });
+            }
+            const opsi = selesai.map(o => `<option value="${esc(o.id)}">${esc(o.id)} - ${esc((o.items || []).join(', '))}</option>`).join('');
+            Swal.fire({
+                title: 'Beri Ulasan & Rating',
+                html: `<div style="text-align:left; font-size:13px;">
+                    <label style="font-weight:bold;">Pesanan</label>
+                    <select id="ul-order" style="width:100%; padding:10px; border-radius:8px; margin:4px 0 12px;">${opsi}</select>
+                    <label style="font-weight:bold;">Rating</label>
+                    <select id="ul-rating" style="width:100%; padding:10px; border-radius:8px; margin:4px 0 12px;">
+                        <option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option>
+                    </select>
+                    <label style="font-weight:bold;">Ulasan</label>
+                    <textarea id="ul-teks" rows="3" maxlength="300" placeholder="Ceritakan pengalamanmu..." style="width:100%; padding:10px; border-radius:8px; box-sizing:border-box;"></textarea>
+                </div>`,
+                showCancelButton: true,
+                confirmButtonText: 'Kirim Ulasan',
+                confirmButtonColor: '#ff6b35',
+                preConfirm: () => {
+                    const teks = document.getElementById('ul-teks').value.trim();
+                    if (teks.length < 3) { Swal.showValidationMessage('Tulis ulasan minimal 3 karakter.'); return false; }
+                    return { orderId: document.getElementById('ul-order').value, rating: Number(document.getElementById('ul-rating').value), ulasan: teks };
+                }
+            }).then((r) => {
+                if (!r.isConfirmed) return;
+                const { orderId, rating, ulasan } = r.value;
+                const key = orderId.replace(/[.#$\[\]\/]/g, '_');
+                database.ref('ratings/' + key).once('value', (cek) => {
+                    if (cek.exists()) return Swal.fire({ title: 'Sudah Diulas', text: 'Pesanan ini sudah pernah diulas.', icon: 'info' });
+                    database.ref('ratings/' + key).set({
+                        nama: (auth.currentUser.displayName || 'Pelanggan'),
+                        rating: rating,
+                        ulasan: ulasan,
+                        userId: auth.currentUser.uid,
+                        orderId: orderId,
+                        waktu: Date.now()
+                    }).then(() => Swal.fire({ title: 'Terima kasih!', text: 'Ulasanmu sudah tersimpan.', icon: 'success', timer: 1500, showConfirmButton: false }))
+                      .catch(e => Swal.fire('Gagal', e.message, 'error'));
+                });
+            });
+        });
+    }
 
     database.ref('daftar_menu').on('value', (snapshot) => {
         semuaMenuData = snapshot.val() || {};
         renderMenu();
     });
+
+    let cariMenu = '';
+    function cariMenuLive(v) { cariMenu = String(v || '').trim().toLowerCase(); renderMenu(); }
 
     function renderMenu() {
         const menuBox = document.getElementById('user-menu-list');
@@ -816,38 +1049,42 @@
             return;
         }
 
+        let html = '';
         keys.forEach(key => {
             let item = semuaMenuData[key];
             if (kategoriAktif !== 'semua' && item.kategori !== kategoriAktif) return;
+            if (cariMenu && !String(item.nama || '').toLowerCase().includes(cariMenu)) return;
 
             let stokValue = (item.stok !== undefined && item.stok !== null) ? parseInt(item.stok) : 0;
             let stokHabis = (stokValue <= 0);
-
             let qty = keranjang[item.id] ? keranjang[item.id].qty : 0;
-            
-            menuBox.innerHTML += `
-                <div class="menu-card ${stokHabis ? 'out-of-stock' : ''}">
-                    <img src="${item.gambar || 'https://via.placeholder.com/150'}" class="menu-img">
+            const harga = 'Rp ' + (item.harga || 0).toLocaleString('id-ID');
+            const gambar = esc(item.gambar || 'https://via.placeholder.com/150');
+
+            html += `
+                <article class="menu-card ${stokHabis ? 'out-of-stock' : ''}">
+                    <div class="menu-media">
+                        <img src="${gambar}" class="menu-img" alt="">
+                        ${stokHabis ? '<span class="stok-tag">Habis</span>' : ''}
+                    </div>
                     <div class="menu-info">
-                        <div class="menu-title">
-                            ${item.nama}
-                            <span class="stok-badge ${stokHabis ? 'stok-empty' : 'stok-ready'}">
-                                ${stokHabis ? 'Habis' : 'Stok: ' + stokValue}
-                            </span>
+                        <div class="menu-head">
+                            <h3 class="menu-title">${esc(item.nama)}</h3>
+                            <span class="menu-price">${harga}</span>
                         </div>
-                        <div class="menu-desc">${item.deskripsi || 'Tidak ada deskripsi.'}</div>
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:5px;">
-                            <div class="menu-price">Rp ${(item.harga || 0).toLocaleString('id-ID')}</div>
+                        <p class="menu-desc">${esc(item.deskripsi || 'Tidak ada deskripsi.')}</p>
+                        <div class="menu-foot">
+                            <span class="stok-info ${stokHabis ? 'stok-empty' : 'stok-ready'}">${stokHabis ? 'Stok habis' : 'Stok: ' + stokValue}</span>
                             <div class="counter-box">
-                                <button class="btn-qty" onclick="ubahQty('${item.id}', -1)" ${qty === 0 || stokHabis ? 'disabled' : ''}>-</button>
+                                <button class="btn-qty" onclick="ubahQty('${item.id}', -1)" ${qty === 0 || stokHabis ? 'disabled' : ''} aria-label="Kurangi">-</button>
                                 <span class="qty-val">${qty}</span>
-                                <button class="btn-qty" onclick="ubahQty('${item.id}', 1)" ${stokHabis || qty >= stokValue ? 'disabled' : ''}>+</button>
+                                <button class="btn-qty" onclick="ubahQty('${item.id}', 1)" ${stokHabis || qty >= stokValue ? 'disabled' : ''} aria-label="Tambah">+</button>
                             </div>
                         </div>
                     </div>
-                </div>
-            `;
+                </article>`;
         });
+        menuBox.innerHTML = html || `<p style="text-align:center; color:var(--text-sub); padding:30px;">Tidak ada menu yang cocok.</p>`;
     }
 
     function ubahQty(id, delta) {
@@ -1120,6 +1357,6 @@
         else { img.removeAttribute('src'); img.style.opacity = '0'; wrap.classList.remove('has-gif'); }
     });
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a71efb9d8812403b',t:'MTc5ODYxMjA5MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a71efb9d8812403b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a71f2ed0c9e49cf3',t:'MTc5ODYxNDE4Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a71f2ed0c9e49cf3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

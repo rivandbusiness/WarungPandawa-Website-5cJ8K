@@ -1257,133 +1257,9 @@
             Swal.fire({ title: 'Belum Login', text: 'Silakan login terlebih dahulu!', icon: 'warning', confirmButtonText: 'Login', confirmButtonColor: '#ff6b35' }).then((res) => { if (res.isConfirmed) loginGoogle(); });
             return;
         }
-
-        let totalHarga = 0;
-        let itemsArray = [];
-        Object.keys(keranjang).forEach(id => {
-            let item = keranjang[id];
-            totalHarga += item.harga * item.qty;
-            itemsArray.push(`${item.nama} (${item.qty}x)`);
-        });
-
-        if (itemsArray.length === 0) { Swal.fire('Keranjang Kosong', 'Pilih minimal 1 menu!', 'warning'); return; }
-
-        database.ref(`users/${user.uid}`).once('value', (snap) => {
-            const val = snap.val() || {};
-            userAlamatList = val.alamat_list || {};
-            let userKeys = Object.keys(userAlamatList);
-
-            let alamatAktifObj = null;
-
-            if (!selectedAlamatKeyCheckout || !userAlamatList[selectedAlamatKeyCheckout]) {
-                userKeys.forEach(k => { if (userAlamatList[k].isUtama) selectedAlamatKeyCheckout = k; });
-                if (!selectedAlamatKeyCheckout && userKeys.length > 0) selectedAlamatKeyCheckout = userKeys[0];
-            }
-
-            if (selectedAlamatKeyCheckout && userAlamatList[selectedAlamatKeyCheckout]) {
-                alamatAktifObj = userAlamatList[selectedAlamatKeyCheckout];
-            }
-
-            let alamatHTML = '';
-            if (userKeys.length === 0) {
-                alamatHTML = `<div style="color:#ef4444; font-size:11px;">⚠️ Belum ada alamat tersimpan di profil!</div>`;
-            } else if (userKeys.length === 1) {
-                alamatHTML = `
-                    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                        <div>
-                            <strong style="color:var(--secondary); font-size:12px;"><i class="fa-solid fa-location-dot"></i> Alamat Pengiriman (${alamatAktifObj.label}):</strong>
-                            <div style="color:var(--text-sub); font-size:11px; margin-top:3px; line-height:1.4;">
-                                ${alamatAktifObj.jalan}, Desa ${alamatAktifObj.desa}, Kec. ${alamatAktifObj.kecamatan} (${alamatAktifObj.penerima} - ${alamatAktifObj.hp})
-                            </div>
-                        </div>
-                        <span style="font-size:10px; background:var(--border-color); color:var(--text-main); padding:2px 6px; border-radius:4px; font-weight:bold; white-space:nowrap;">Tunggal</span>
-                    </div>
-                `;
-            } else {
-                alamatHTML = `
-                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-                        <div>
-                            <strong style="color:var(--secondary); font-size:12px;"><i class="fa-solid fa-location-dot"></i> Alamat Pengiriman (${alamatAktifObj.label}):</strong>
-                            <div style="color:var(--text-sub); font-size:11px; margin-top:3px; line-height:1.4;">
-                                ${alamatAktifObj.jalan}, Desa ${alamatAktifObj.desa}, Kec. ${alamatAktifObj.kecamatan} (${alamatAktifObj.penerima} - ${alamatAktifObj.hp})
-                            </div>
-                        </div>
-                        <button onclick="gantiAlamatCheckout(${JSON.stringify(userKeys).replace(/"/g, '&quot;')})" style="background:var(--secondary); color:white; border:none; padding:4px 8px; border-radius:6px; font-size:10px; font-weight:bold; cursor:pointer; white-space:nowrap;">
-                            <i class="fa-solid fa-arrows-rotate"></i> Ganti Alamat
-                        </button>
-                    </div>
-                `;
-            }
-
-            let textAlamatRingkas = alamatAktifObj ? `${alamatAktifObj.jalan}, ${alamatAktifObj.desa} (${alamatAktifObj.penerima} - ${alamatAktifObj.hp})` : 'Tanpa Alamat';
-
-            Swal.fire({
-                title: 'Lanjut Pembayaran',
-                html: `
-                    <div style="text-align:left; font-size:13px; line-height:1.6;">
-                        <div style="background:var(--bg); border:1px solid var(--border-color); padding:10px 12px; border-radius:8px; margin-bottom:12px;">
-                            ${alamatHTML}
-                        </div>
-
-                        <div style="margin-bottom:10px;">
-                            <label style="font-weight:bold; display:block; margin-bottom:4px;">Pilih Metode Pembayaran:</label>
-                            <select id="swal-metode-bayar" style="width:100%; padding:10px; border-radius:8px; border:1.5px solid var(--border-color); font-size:13px; background:var(--card-bg); color:var(--text-main);">
-                                <option value="QRIS / E-Wallet (Gopay/OVO/Dana)">📱 QRIS / E-Wallet (Gopay/OVO/Dana)</option>
-                                <option value="Transfer Bank BCA/Mandiri">🏦 Transfer Bank (BCA/Mandiri)</option>
-                                <option value="Bayar Tunai (COD / Bayar di Kasir)">💵 Bayar Tunai (COD / Di Kasir)</option>
-                            </select>
-                        </div>
-
-                        <div style="background:rgba(255,107,53,0.1); border:1px solid var(--primary); padding:10px; border-radius:8px; text-align:center;">
-                            <span style="font-size:12px; color:var(--primary);">Total Tagihan:</span>
-                            <h2 style="margin:2px 0 0 0; color:var(--primary);">Rp ${totalHarga.toLocaleString('id-ID')}</h2>
-                        </div>
-                    </div>
-                `,
-                showCancelButton: true,
-                confirmButtonText: '🚀 Kirim Pesanan Sekarang',
-                cancelButtonText: 'Batal',
-                confirmButtonColor: '#ff6b35',
-                preConfirm: () => document.getElementById('swal-metode-bayar').value
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    const metodePilihan = result.value;
-                    const orderId = "TRX-" + Date.now(); 
-
-                    Swal.fire({ title: 'Mengirim Pesanan...', didOpen: () => Swal.showLoading() });
-
-                    let updates = {};
-                    Object.keys(keranjang).forEach(id => {
-                        let currentStok = (semuaMenuData[id] && semuaMenuData[id].stok !== undefined) ? parseInt(semuaMenuData[id].stok) : 0;
-                        let sisaStok = currentStok - keranjang[id].qty;
-                        if (sisaStok < 0) sisaStok = 0;
-                        updates[`daftar_menu/${id}/stok`] = sisaStok;
-                    });
-
-                    database.ref().update(updates).then(() => {
-                        return database.ref('pesanan/' + orderId).set({
-                            id: orderId,
-                            userId: user.uid,
-                            id_alamat: selectedAlamatKeyCheckout || 'ALM-DEFAULT',
-                            nama: val.nama || user.displayName || 'Pelanggan',
-                            items: itemsArray,
-                            total: totalHarga,
-                            metode: metodePilihan,
-                            pembayaran: 'Belum Bayar (Pending)',
-                            status: 'Menunggu Respon',
-                            alamat: textAlamatRingkas,
-                            waktu: Date.now()
-                        });
-                    }).then(() => {
-                        keranjang = {};
-                        updateTotalKeranjang();
-                        renderMenu();
-                        Swal.close();
-                        bukaModalDetailPesanan(orderId);
-                    });
-                }
-            });
-        });
+        if (Object.keys(keranjang).length === 0) { Swal.fire('Keranjang Kosong', 'Pilih minimal 1 menu!', 'warning'); return; }
+        localStorage.setItem('rc_keranjang', JSON.stringify(keranjang));
+        window.location.href = 'payment.html';
     }
 
     function bukaModalDetailPesanan(orderId) {
@@ -1465,6 +1341,6 @@
         else { img.removeAttribute('src'); img.style.opacity = '0'; wrap.classList.remove('has-gif'); }
     });
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72a72978fd29cd1',t:'MTc5ODczMjMwNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72a72978fd29cd1',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72aab00695ffdf6',t:'MTc5ODczNDYxNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72aab00695ffdf6',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>

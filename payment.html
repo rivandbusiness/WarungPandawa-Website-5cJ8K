@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment - RivandCronz</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<style>
+    :root { --a:#f5c451; --b:#c8102e; --c:#0b7a3b; --txt:#2a1d17; --sub:#7a6a5f; --bgtop:#fff4e6; --bgbot:#f7efe2; --head:linear-gradient(135deg,#a00d24,#c8102e 45%,#0b7a3b); --card:#ffffff; --line:#ecd9c4; --onhead:#fff6dc; }
+    body.tema-ramadhan { --a:#f0b445; --b:#16213f; --c:#2a3f6e; --bgtop:#fdf6e3; --bgbot:#f6ead0; --head:linear-gradient(135deg,#16213f,#2a3f6e); --line:#ecd9b0; --onhead:#fdf3d6; }
+    body.tema-idulfitri { --a:#e2b23c; --b:#0d4a34; --c:#1d6b4c; --bgtop:#fbf8ea; --bgbot:#f1ecd3; --head:linear-gradient(135deg,#0d4a34,#1d6b4c); --line:#e4d9ae; --onhead:#fff8e1; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; color: var(--txt); min-height:100vh; background: linear-gradient(180deg, var(--bgtop), var(--bgbot)); padding-bottom: 110px; }
+    .wrap { max-width: 480px; margin: 0 auto; padding: 14px 14px 0; }
+    .top { background: var(--head); color: var(--onhead); border-radius: 18px; padding: 16px 16px 14px; border: 2px solid var(--a); box-shadow: 0 8px 22px #0003; position: relative; }
+    .top .back { color: var(--onhead); text-decoration: none; font-size: 13px; font-weight: 700; opacity: .92; }
+    .top h1 { margin: 10px 0 2px; font-size: 22px; font-weight: 800; color: var(--a); }
+    .top p { margin: 0; font-size: 13px; opacity: .95; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-top: 12px; box-shadow: 0 4px 14px #0001; }
+    .card h2 { margin: 0 0 10px; font-size: 14px; font-weight: 800; color: var(--c); display:flex; align-items:center; gap:8px; }
+    .item { display:flex; justify-content:space-between; gap:10px; font-size: 14px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+    .item:last-child { border-bottom: none; }
+    .item small { color: var(--sub); }
+    .total-row { display:flex; justify-content:space-between; align-items:center; margin-top: 10px; padding-top: 10px; border-top: 2px solid var(--line); }
+    .total-row b { font-size: 20px; color: var(--b); }
+    .opt { display:flex; align-items:center; gap:12px; border: 2px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; cursor: pointer; background: var(--card); }
+    .opt.on { border-color: var(--a); box-shadow: 0 0 0 3px color-mix(in srgb, var(--a) 25%, transparent); }
+    .opt .ico { width: 40px; height: 40px; border-radius: 12px; display:flex; align-items:center; justify-content:center; background: color-mix(in srgb, var(--a) 18%, transparent); color: var(--c); font-size: 18px; flex-shrink:0; }
+    .opt .t { font-weight: 700; font-size: 14px; }
+    .opt .d { font-size: 12px; color: var(--sub); margin-top: 2px; }
+    .opt .rad { margin-left:auto; width:18px; height:18px; border-radius:50%; border:2px solid var(--line); flex-shrink:0; }
+    .opt.on .rad { border-color: var(--c); background: radial-gradient(circle, var(--c) 45%, transparent 50%); }
+    .info { background: color-mix(in srgb, var(--a) 12%, var(--card)); border: 1px dashed var(--a); border-radius: 12px; padding: 12px; font-size: 13px; line-height: 1.6; margin-top: 4px; }
+    .addr { border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; font-size: 13px; }
+    .addr.on { border-color: var(--a); }
+    .addr b { display:block; margin-bottom: 2px; }
+    .addr span { color: var(--sub); }
+    .muted { color: var(--sub); font-size: 13px; }
+    .btn { display:inline-block; background: var(--head); color: var(--onhead); border: 2px solid var(--a); border-radius: 999px; padding: 11px 18px; font-weight: 800; font-size: 14px; cursor: pointer; text-decoration: none; text-align: center; }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 2px solid var(--a); box-shadow: 0 -6px 20px #0002; padding: 12px 14px; }
+    .bar-in { max-width: 480px; margin: 0 auto; display:flex; align-items:center; justify-content:space-between; gap: 12px; }
+    .bar small { color: var(--sub); font-size: 12px; display:block; }
+    .bar b { font-size: 18px; color: var(--b); }
+    .bar .btn { flex-shrink: 0; }
+    .toast { position: fixed; left: 50%; top: 16px; transform: translateX(-50%); background: #1f2937; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 13px; display: none; z-index: 50; max-width: 90vw; }
+    .sukses { text-align:center; padding: 10px 4px; }
+    .sukses .big { width: 70px; height: 70px; border-radius: 50%; margin: 6px auto 12px; display:flex; align-items:center; justify-content:center; background: var(--head); color: var(--a); font-size: 30px; }
+    .sukses code { font-size: 14px; background: var(--bgtop); padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); }
+    .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<div class="wrap">
+    <div class="top">
+        <a class="back" href="index.html"><i class="fa-solid fa-arrow-left"></i> Kembali ke menu</a>
+        <h1>Payment - RivandCronz</h1>
+        <p id="sub-tema">Cek pesananmu sebelum dikirim.</p>
+    </div>
+
+    <!-- KOSONG -->
+    <div class="card hidden" id="card-kosong">
+        <h2><i class="fa-solid fa-basket-shopping"></i> Keranjang kosong</h2>
+        <p class="muted">Belum ada menu yang dipilih.</p>
+        <a class="btn" href="index.html">Pilih menu dulu</a>
+    </div>
+
+    <!-- RINGKASAN -->
+    <div class="card" id="card-ringkasan">
+        <h2><i class="fa-solid fa-receipt"></i> Ringkasan Pesanan</h2>
+        <div id="daftar-item"></div>
+        <div class="total-row">
+            <span>Total</span>
+            <b id="total-txt">Rp 0</b>
+        </div>
+    </div>
+
+    <!-- ALAMAT -->
+    <div class="card" id="card-alamat">
+        <h2><i class="fa-solid fa-location-dot"></i> Alamat Pengiriman</h2>
+        <div id="daftar-alamat"><p class="muted">Masuk dulu untuk memuat alamatmu.</p></div>
+    </div>
+
+    <!-- METODE -->
+    <div class="card" id="card-metode">
+        <h2><i class="fa-solid fa-credit-card"></i> Metode Pembayaran</h2>
+        <div class="opt on" data-m="QRIS / E-Wallet (Gopay/OVO/Dana)" onclick="pilihMetode(this)">
+            <span class="ico"><i class="fa-solid fa-qrcode"></i></span>
+            <span><span class="t">QRIS / E-Wallet</span><br><span class="d">Gopay, OVO, Dana, ShopeePay</span></span>
+            <span class="rad"></span>
+        </div>
+        <div class="opt" data-m="Transfer Bank BCA/Mandiri" onclick="pilihMetode(this)">
+            <span class="ico"><i class="fa-solid fa-building-columns"></i></span>
+            <span><span class="t">Transfer Bank</span><br><span class="d">BCA atau Mandiri</span></span>
+            <span class="rad"></span>
+        </div>
+        <div class="opt" data-m="Bayar Tunai (COD / Bayar di Kasir)" onclick="pilihMetode(this)">
+            <span class="ico"><i class="fa-solid fa-money-bill-wave"></i></span>
+            <span><span class="t">Tunai</span><br><span class="d">Bayar saat pesanan tiba atau di kasir</span></span>
+            <span class="rad"></span>
+        </div>
+        <div class="info" id="info-metode"></div>
+    </div>
+
+    <!-- SUKSES -->
+    <div class="card hidden" id="card-sukses">
+        <div class="sukses">
+            <div class="big"><i class="fa-solid fa-check"></i></div>
+            <h2 style="justify-content:center;">Pesanan terkirim!</h2>
+            <p class="muted">ID pesanan: <code id="sukses-id"></code></p>
+            <div class="info" id="sukses-info" style="text-align:left; margin-top:12px;"></div>
+            <p class="muted" style="margin-top:12px;">Status pesanan bisa dilihat di Profil &gt; Riwayat Pesanan.</p>
+            <a class="btn" href="index.html" style="margin-top:8px;">Kembali ke menu</a>
+        </div>
+    </div>
+</div>
+
+<!-- BAR BAWAH -->
+<div class="bar" id="bar-bayar">
+    <div class="bar-in">
+        <div><small>Total bayar</small><b id="bar-total">Rp 0</b></div>
+        <button class="btn" id="btn-bayar" onclick="bayarSekarang()">Bayar Sekarang</button>
+    </div>
+</div>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyB3EQoljNgz-3DgV1K6flTgtW-8oovFawY",
+        authDomain: "rivora-1898d.firebaseapp.com",
+        projectId: "rivora-1898d",
+        storageBucket: "rivora-1898d.firebasestorage.app",
+        messagingSenderId: "358345137289",
+        appId: "1:358345137289:web:7a800fa81978ec8eabfa58",
+        databaseURL: "https://rivora-1898d-default-rtdb.asia-southeast1.firebasedatabase.app/"
+    };
+    if (!firebase.apps.length) { firebase.initializeApp(firebaseConfig); }
+    const auth = firebase.auth();
+    const database = firebase.database();
+
+    const TEKS_TEMA = {
+        natal: 'Selamat Natal & Tahun Baru!',
+        ramadhan: 'Ramadhan Mubarak 1448 H',
+        idulfitri: 'Selamat Hari Raya Idul Fitri 1448 H'
+    };
+    const INFO_METODE = {
+        'QRIS / E-Wallet (Gopay/OVO/Dana)': 'Scan QRIS setelah pesanan dikirim. Mendukung Gopay, OVO, Dana, ShopeePay dan Mobile Banking.',
+        'Transfer Bank BCA/Mandiri': 'Transfer ke BCA 123-456-7890 atau Mandiri 987-654-3210 a/n RivandCronz.',
+        'Bayar Tunai (COD / Bayar di Kasir)': 'Siapkan uang pas saat pesanan tiba, atau bayar langsung di kasir.'
+    };
+
+    let keranjang = {};
+    try { keranjang = JSON.parse(localStorage.getItem('rc_keranjang') || '{}') || {}; } catch (e) { keranjang = {}; }
+    let user = null;
+    let alamatList = {};
+    let alamatTerpilih = null;
+    let metode = 'QRIS / E-Wallet (Gopay/OVO/Dana)';
+    let sedangKirim = false;
+
+    const rupiah = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
+
+    function toast(msg) {
+        const t = document.getElementById('toast');
+        t.innerText = msg; t.style.display = 'block';
+        clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = 'none', 2800);
+    }
+
+    function totalHarga() {
+        return Object.values(keranjang).reduce((s, i) => s + Number(i.harga) * Number(i.qty), 0);
+    }
+
+    function renderRingkasan() {
+        const ids = Object.keys(keranjang);
+        const kosong = ids.length === 0;
+        document.getElementById('card-kosong').classList.toggle('hidden', !kosong);
+        document.getElementById('card-ringkasan').classList.toggle('hidden', kosong);
+        document.getElementById('card-alamat').classList.toggle('hidden', kosong);
+        document.getElementById('card-metode').classList.toggle('hidden', kosong);
+        document.getElementById('bar-bayar').classList.toggle('hidden', kosong);
+        if (kosong) return;
+        document.getElementById('daftar-item').innerHTML = ids.map(id => {
+            const it = keranjang[id];
+            return `<div class="item"><span>${esc(it.nama)} <small>× ${it.qty}</small></span><span>${rupiah(it.harga * it.qty)}</span></div>`;
+        }).join('');
+        const t = totalHarga();
+        document.getElementById('total-txt').innerText = rupiah(t);
+        document.getElementById('bar-total').innerText = rupiah(t);
+    }
+
+    function renderAlamat() {
+        const box = document.getElementById('daftar-alamat');
+        if (!user) { box.innerHTML = '<p class="muted">Masuk dengan Google untuk memuat alamatmu.</p><button class="btn" onclick="loginGoogle()">Masuk dengan Google</button>'; return; }
+        const keys = Object.keys(alamatList);
+        if (keys.length === 0) { box.innerHTML = '<p class="muted">Belum ada alamat tersimpan. Tambahkan dulu di Profil &gt; Alamat Saya.</p>'; return; }
+        box.innerHTML = keys.map(k => {
+            const a = alamatList[k];
+            return `<div class="addr ${k === alamatTerpilih ? 'on' : ''}" onclick="pilihAlamat('${k}')">
+                <b>${esc(a.label || 'Alamat')}</b>
+                <span>${esc(a.penerima)} · ${esc(a.hp)}<br>${esc(a.jalan)}, Desa ${esc(a.desa)}, Kec. ${esc(a.kecamatan)}</span>
+            </div>`;
+        }).join('');
+    }
+
+    function pilihAlamat(k) { alamatTerpilih = k; renderAlamat(); }
+
+    function pilihMetode(el) {
+        document.querySelectorAll('.opt').forEach(o => o.classList.remove('on'));
+        el.classList.add('on');
+        metode = el.dataset.m;
+        renderMetode();
+    }
+
+    function renderMetode() {
+        document.getElementById('info-metode').innerText = INFO_METODE[metode] || '';
+    }
+
+    function loadAlamat() {
+        database.ref('users/' + user.uid + '/alamat_list').once('value', (snap) => {
+            alamatList = snap.val() || {};
+            const keys = Object.keys(alamatList);
+            const utama = keys.find(k => alamatList[k].isUtama);
+            alamatTerpilih = alamatTerpilih && alamatList[alamatTerpilih] ? alamatTerpilih : (utama || keys[0] || null);
+            renderAlamat();
+        });
+    }
+
+    function loginGoogle() {
+        auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => toast('Login gagal: ' + e.message));
+    }
+
+    auth.onAuthStateChanged((u) => {
+        user = u;
+        if (u) loadAlamat(); else { alamatList = {}; renderAlamat(); }
+    });
+
+    function setTombol(aktif) {
+        const b = document.getElementById('btn-bayar');
+        b.disabled = !aktif;
+        b.innerText = aktif ? 'Bayar Sekarang' : 'Mengirim...';
+    }
+
+    function bayarSekarang() {
+        if (sedangKirim) return;
+        if (!user) { toast('Silakan masuk dengan Google dulu.'); loginGoogle(); return; }
+        if (!alamatTerpilih || !alamatList[alamatTerpilih]) { toast('Pilih atau tambahkan alamat pengiriman dulu.'); return; }
+        const ids = Object.keys(keranjang);
+        if (ids.length === 0) { toast('Keranjang kosong.'); return; }
+
+        sedangKirim = true; setTombol(false);
+        const cekStok = ids.map(id => database.ref('daftar_menu/' + id + '/stok').once('value').then(s => ({ id, stok: s.val() })));
+        Promise.all(cekStok).then((hasil) => {
+            const kurang = hasil.find(h => h.stok !== null && h.stok !== undefined && Number(h.stok) < Number(keranjang[h.id].qty));
+            if (kurang) throw new Error('Stok "' + keranjang[kurang.id].nama + '" tidak cukup. Silakan ubah jumlahnya.');
+
+            const updates = {};
+            hasil.forEach(h => {
+                const sisa = Math.max(0, Number(h.stok || 0) - Number(keranjang[h.id].qty));
+                updates['daftar_menu/' + h.id + '/stok'] = sisa;
+            });
+            const a = alamatList[alamatTerpilih];
+            const orderId = 'TRX-' + Date.now();
+            const payload = {
+                id: orderId,
+                userId: user.uid,
+                id_alamat: alamatTerpilih,
+                nama: user.displayName || 'Pelanggan',
+                items: ids.map(id => `${keranjang[id].nama} (${keranjang[id].qty}x)`),
+                total: totalHarga(),
+                metode: metode,
+                pembayaran: 'Belum Bayar (Pending)',
+                status: 'Menunggu Respon',
+                alamat: `${a.jalan}, ${a.desa} (${a.penerima} - ${a.hp})`,
+                waktu: Date.now()
+            };
+            return database.ref().update(updates).then(() => database.ref('pesanan/' + orderId).set(payload)).then(() => payload);
+        }).then((payload) => {
+            localStorage.removeItem('rc_keranjang');
+            keranjang = {};
+            tampilSukses(payload);
+        }).catch((e) => {
+            sedangKirim = false; setTombol(true);
+            toast(e.message || 'Pesanan gagal dikirim.');
+        });
+    }
+
+    function tampilSukses(p) {
+        document.getElementById('card-ringkasan').classList.add('hidden');
+        document.getElementById('card-alamat').classList.add('hidden');
+        document.getElementById('card-metode').classList.add('hidden');
+        document.getElementById('bar-bayar').classList.add('hidden');
+        document.getElementById('card-sukses').classList.remove('hidden');
+        document.getElementById('sukses-id').innerText = p.id;
+        document.getElementById('sukses-info').innerHTML = `<b>Metode:</b> ${esc(p.metode)}<br><b>Total:</b> ${rupiah(p.total)}<br><br>${esc(INFO_METODE[p.metode] || '')}`;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Tema toko (sama dengan halaman pembeli)
+    database.ref('settings/tema_toko').once('value', (snap) => {
+        const t = ['natal', 'ramadhan', 'idulfitri'].includes(snap.val()) ? snap.val() : 'natal';
+        document.body.classList.add('tema-' + t);
+        document.getElementById('sub-tema').innerText = TEKS_TEMA[t];
+    });
+
+    renderRingkasan();
+    renderMetode();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72aab60cd94fdf6',t:'MTc5ODczNDYzMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72aab60cd94fdf6',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

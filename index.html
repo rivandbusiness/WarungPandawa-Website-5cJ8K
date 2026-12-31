@@ -242,6 +242,7 @@
         #sec-form-alamat-baru .checkout-input:focus { outline: none; border-color: var(--t-a) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--t-a) 30%, transparent); }
         #sec-form-alamat-baru button[onclick="bukaPetaPicker()"] { background: linear-gradient(135deg, var(--t-b), var(--t-d)) !important; color: var(--t-c) !important; border: 1px solid var(--t-a) !important; border-radius: 999px !important; }
         #sec-form-alamat-baru button[style*="background:var(--primary)"] { background: linear-gradient(135deg, var(--t-b), var(--t-d)) !important; color: var(--t-c) !important; border: 2px solid var(--t-a) !important; border-radius: 999px !important; }
+        .swal2-container { z-index: 3000 !important; }
 </style>
     <style id="tema-natal-css">
         /* ===== TEMA NATAL & TAHUN BARU ===== */
@@ -1230,13 +1231,34 @@ const KOTA_JATENG = ["Kabupaten Cilacap", "Kabupaten Banyumas", "Kabupaten Purba
     }
 
     function lokasiSaya() {
-        if (!navigator.geolocation) { Swal.fire('Tidak didukung', 'Browser tidak mendukung lokasi.', 'info'); return; }
-        navigator.geolocation.getCurrentPosition((pos) => {
+        const toast = (icon, title) => Swal.fire({ toast: true, position: 'top', icon, title, showConfirmButton: false, timer: 2800 });
+        if (!navigator.geolocation) { toast('info', 'Browser ini tidak mendukung lokasi.'); return; }
+
+        const ambilPosisi = () => navigator.geolocation.getCurrentPosition((pos) => {
             const lat = pos.coords.latitude, lng = pos.coords.longitude;
             const di = lat >= JATENG_BOUNDS[0][0] && lat <= JATENG_BOUNDS[1][0] && lng >= JATENG_BOUNDS[0][1] && lng <= JATENG_BOUNDS[1][1];
-            if (!di) { Swal.fire({ toast: true, position: 'top', icon: 'info', title: 'Lokasimu di luar Jawa Tengah', showConfirmButton: false, timer: 2500 }); return; }
+            if (!di) { toast('info', 'Lokasimu di luar Jawa Tengah.'); return; }
             mapObject.setView([lat, lng], 17);
-        }, () => Swal.fire({ toast: true, position: 'top', icon: 'warning', title: 'Izin lokasi ditolak', showConfirmButton: false, timer: 2500 }), { enableHighAccuracy: true, timeout: 10000 });
+        }, (err) => {
+            if (err.code === 1) {
+                Swal.fire({ icon: 'warning', title: 'Izin lokasi ditolak', text: 'Pilih "Izinkan" saat diminta, atau aktifkan izin lokasi untuk situs ini di pengaturan browser, lalu coba lagi.', confirmButtonColor: '#ff6b35' });
+            } else {
+                toast('warning', 'Lokasi belum terdeteksi. Coba lagi di tempat terbuka.');
+            }
+        }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+
+        // Jika izin sudah diblokir, browser tidak akan bertanya lagi: beri petunjuk langsung
+        if (navigator.permissions && navigator.permissions.query) {
+            navigator.permissions.query({ name: 'geolocation' }).then((st) => {
+                if (st.state === 'denied') {
+                    Swal.fire({ icon: 'warning', title: 'Izin lokasi diblokir', text: 'Buka pengaturan situs (ikon gembok di alamat browser), ubah Lokasi menjadi "Izinkan", lalu coba lagi.', confirmButtonColor: '#ff6b35' });
+                } else {
+                    ambilPosisi();
+                }
+            }).catch(ambilPosisi);
+        } else {
+            ambilPosisi();
+        }
     }
 
     function konfirmasiTitikPeta() {
@@ -1514,6 +1536,6 @@ const KOTA_JATENG = ["Kabupaten Cilacap", "Kabupaten Banyumas", "Kabupaten Purba
         else { img.removeAttribute('src'); img.style.opacity = '0'; wrap.classList.remove('has-gif'); }
     });
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72ae6603e1eb2f4',t:'MTc5ODczNzA0OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72ae6603e1eb2f4',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72af8f66829a110',t:'MTc5ODczNzgxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72af8f66829a110',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>

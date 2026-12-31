@@ -574,18 +574,23 @@
             <div class="prof-field"><label>Nama Penerima:</label><input id="fa-penerima" placeholder="Nama Lengkap Penerima" class="checkout-input"></div>
             <div class="prof-field"><label>No. HP Penerima:</label><input id="fa-hp" type="tel" placeholder="08xxxxxxxxxx" class="checkout-input"></div>
             
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                <div class="prof-field"><label>Provinsi:</label><input id="fa-prov" placeholder="Jawa Tengah" class="checkout-input"></div>
-                <div class="prof-field"><label>Kota / Kab:</label><input id="fa-kota" placeholder="Pekalongan" class="checkout-input"></div>
-            </div>
+            <div class="prof-field"><label>Provinsi (Jawa Tengah saja):</label><input id="fa-prov" value="Jawa Tengah" readonly class="checkout-input" style="opacity:.7;"></div>
+            <div class="prof-field"><label>Kota / Kabupaten (wajib):</label><select id="fa-kota" class="checkout-input"><option value="">-- Pilih Kota/Kabupaten --</option><option value="Kabupaten Cilacap">Kabupaten Cilacap</option><option value="Kabupaten Banyumas">Kabupaten Banyumas</option><option value="Kabupaten Purbalingga">Kabupaten Purbalingga</option><option value="Kabupaten Banjarnegara">Kabupaten Banjarnegara</option><option value="Kabupaten Kebumen">Kabupaten Kebumen</option><option value="Kabupaten Purworejo">Kabupaten Purworejo</option><option value="Kabupaten Wonosobo">Kabupaten Wonosobo</option><option value="Kabupaten Magelang">Kabupaten Magelang</option><option value="Kabupaten Boyolali">Kabupaten Boyolali</option><option value="Kabupaten Klaten">Kabupaten Klaten</option><option value="Kabupaten Sukoharjo">Kabupaten Sukoharjo</option><option value="Kabupaten Wonogiri">Kabupaten Wonogiri</option><option value="Kabupaten Karanganyar">Kabupaten Karanganyar</option><option value="Kabupaten Sragen">Kabupaten Sragen</option><option value="Kabupaten Grobogan">Kabupaten Grobogan</option><option value="Kabupaten Blora">Kabupaten Blora</option><option value="Kabupaten Rembang">Kabupaten Rembang</option><option value="Kabupaten Pati">Kabupaten Pati</option><option value="Kabupaten Kudus">Kabupaten Kudus</option><option value="Kabupaten Jepara">Kabupaten Jepara</option><option value="Kabupaten Demak">Kabupaten Demak</option><option value="Kabupaten Semarang">Kabupaten Semarang</option><option value="Kabupaten Temanggung">Kabupaten Temanggung</option><option value="Kabupaten Kendal">Kabupaten Kendal</option><option value="Kabupaten Batang">Kabupaten Batang</option><option value="Kabupaten Pekalongan">Kabupaten Pekalongan</option><option value="Kabupaten Pemalang">Kabupaten Pemalang</option><option value="Kabupaten Tegal">Kabupaten Tegal</option><option value="Kabupaten Brebes">Kabupaten Brebes</option><option value="Kota Magelang">Kota Magelang</option><option value="Kota Surakarta">Kota Surakarta</option><option value="Kota Salatiga">Kota Salatiga</option><option value="Kota Semarang">Kota Semarang</option><option value="Kota Pekalongan">Kota Pekalongan</option><option value="Kota Tegal">Kota Tegal</option></select></div>
 
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                <div class="prof-field"><label>Kecamatan:</label><input id="fa-kec" placeholder="Bojong" class="checkout-input"></div>
-                <div class="prof-field"><label>Desa / Kelurahan:</label><input id="fa-desa" placeholder="Babalan kidul" class="checkout-input"></div>
+                <div class="prof-field"><label>Kecamatan (wajib):</label><input id="fa-kec" placeholder="Bojong" class="checkout-input"></div>
+                <div class="prof-field"><label>Desa / Kelurahan (wajib):</label><input id="fa-desa" placeholder="Babalan Kidul" class="checkout-input"></div>
             </div>
 
             <div class="prof-field"><label>Kode Pos:</label><input id="fa-kodepos" type="number" placeholder="51156" class="checkout-input"></div>
-            <div class="prof-field"><label>Nama Jalan / No. Rumah / RT RW:</label><textarea id="fa-jalan" rows="3" placeholder="Jl. Bojong, RT 04 RW 02" class="checkout-input"></textarea></div>
+            <div class="prof-field"><label>Nama Jalan / Dusun (wajib):</label><input id="fa-jalan" placeholder="Jl. Bojong Raya" class="checkout-input"></div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+                <div class="prof-field"><label>No. Rumah (wajib):</label><input id="fa-nomor" placeholder="12" class="checkout-input"></div>
+                <div class="prof-field"><label>RT (wajib):</label><input id="fa-rt" inputmode="numeric" placeholder="04" class="checkout-input"></div>
+                <div class="prof-field"><label>RW (wajib):</label><input id="fa-rw" inputmode="numeric" placeholder="02" class="checkout-input"></div>
+            </div>
+            <div class="prof-field"><label>Patokan (opsional):</label><input id="fa-patokan" placeholder="Depan masjid, pagar hijau" class="checkout-input"></div>
 
             <div style="background:var(--bg); padding:12px; border-radius:8px; border:1px solid var(--border-color); margin-bottom:15px;">
                 <label style="font-size:12px; font-weight:bold; color:var(--text-sub); display:block; margin-bottom:6px;">📍 Titik Lokasi Peta (Pinpoint GPS):</label>
@@ -594,6 +599,7 @@
                 </button>
                 <input id="fa-gps" type="hidden">
                 <div id="fa-gps-status" style="font-size:11px; color:#10B981; font-weight:bold; margin-top:6px;"></div>
+                <div style="font-size:11px; color:var(--text-sub); margin-top:4px;">Titik peta hanya untuk wilayah Jawa Tengah. Tanpa titik peta, isi alamat lengkap sendiri.</div>
             </div>
 
             <button onclick="simpanAlamatBaru()" style="width:100%; background:var(--primary); color:white; border:none; padding:12px; border-radius:8px; font-weight:bold; cursor:pointer;">
@@ -998,7 +1004,9 @@
     function bukaFormAlamatBaru() {
         editAlamatKey = null;
         document.getElementById('form-alamat-title').innerText = "Tambah Alamat Pengiriman";
-        ['fa-label','fa-penerima','fa-hp','fa-prov','fa-kota','fa-kec','fa-desa','fa-kodepos','fa-jalan','fa-gps'].forEach(id => document.getElementById(id).value = '');
+        ['fa-label','fa-penerima','fa-hp','fa-kota','fa-kec','fa-desa','fa-kodepos','fa-jalan','fa-nomor','fa-rt','fa-rw','fa-patokan','fa-gps'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('fa-prov').value = 'Jawa Tengah';
+        document.getElementById('fa-gps-status').innerText = '';
         document.getElementById('fa-gps-status').innerText = '';
         bukaSubProfil('form-alamat-baru');
     }
@@ -1015,50 +1023,83 @@
             document.getElementById('fa-label').value = item.label || '';
             document.getElementById('fa-penerima').value = item.penerima || '';
             document.getElementById('fa-hp').value = item.hp || '';
-            document.getElementById('fa-prov').value = item.provinsi || '';
+            document.getElementById('fa-prov').value = 'Jawa Tengah';
             document.getElementById('fa-kota').value = item.kota || '';
             document.getElementById('fa-kec').value = item.kecamatan || '';
             document.getElementById('fa-desa').value = item.desa || '';
             document.getElementById('fa-kodepos').value = item.kodePos || '';
-            document.getElementById('fa-jalan').value = item.jalan || '';
+            document.getElementById('fa-jalan').value = item.namaJalan || item.jalan || '';
+            document.getElementById('fa-nomor').value = item.nomorRumah || '';
+            document.getElementById('fa-rt').value = item.rt || '';
+            document.getElementById('fa-rw').value = item.rw || '';
+            document.getElementById('fa-patokan').value = item.patokan || '';
             document.getElementById('fa-gps').value = item.gps || '';
             document.getElementById('fa-gps-status').innerText = item.gps ? `✅ GPS: ${item.gps}` : '';
             bukaSubProfil('form-alamat-baru');
         });
     }
 
+const KOTA_JATENG = ["Kabupaten Cilacap", "Kabupaten Banyumas", "Kabupaten Purbalingga", "Kabupaten Banjarnegara", "Kabupaten Kebumen", "Kabupaten Purworejo", "Kabupaten Wonosobo", "Kabupaten Magelang", "Kabupaten Boyolali", "Kabupaten Klaten", "Kabupaten Sukoharjo", "Kabupaten Wonogiri", "Kabupaten Karanganyar", "Kabupaten Sragen", "Kabupaten Grobogan", "Kabupaten Blora", "Kabupaten Rembang", "Kabupaten Pati", "Kabupaten Kudus", "Kabupaten Jepara", "Kabupaten Demak", "Kabupaten Semarang", "Kabupaten Temanggung", "Kabupaten Kendal", "Kabupaten Batang", "Kabupaten Pekalongan", "Kabupaten Pemalang", "Kabupaten Tegal", "Kabupaten Brebes", "Kota Magelang", "Kota Surakarta", "Kota Salatiga", "Kota Semarang", "Kota Pekalongan", "Kota Tegal"];
+    function isiOpsiKota() {
+        const sel = document.getElementById('fa-kota');
+        if (!sel || sel.options.length > 1) return;
+        KOTA_JATENG.forEach(k => sel.add(new Option(k, k)));
+    }
+    isiOpsiKota();
+
     function simpanAlamatBaru() {
         const user = auth.currentUser;
         if (!user) return;
-        const label = document.getElementById('fa-label').value.trim();
-        const penerima = document.getElementById('fa-penerima').value.trim();
-        const jalan = document.getElementById('fa-jalan').value.trim();
+        const v = id => document.getElementById(id).value.trim();
 
-        if (!label || !penerima || !jalan) { Swal.fire('Error', 'Label, Penerima, dan Jalan Wajib diisi!', 'error'); return; }
+        const wajib = {
+            'Label alamat': v('fa-label'), 'Nama penerima': v('fa-penerima'), 'No. HP': v('fa-hp'),
+            'Kota/Kabupaten': v('fa-kota'), 'Kecamatan': v('fa-kec'), 'Desa/Kelurahan': v('fa-desa'),
+            'Nama jalan/dusun': v('fa-jalan'), 'No. rumah': v('fa-nomor'), 'RT': v('fa-rt'), 'RW': v('fa-rw')
+        };
+        const kosong = Object.keys(wajib).filter(k => !wajib[k]);
+        if (kosong.length) { Swal.fire({ icon: 'error', title: 'Data belum lengkap', html: 'Isi dulu: <b>' + kosong.join(', ') + '</b>' }); return; }
+        if (!/^\d{1,3}$/.test(v('fa-rt')) || !/^\d{1,3}$/.test(v('fa-rw'))) { Swal.fire({ icon: 'error', title: 'RT/RW tidak valid', text: 'RT dan RW harus berupa angka.' }); return; }
+        if (!/^0\d{8,12}$/.test(v('fa-hp').replace(/[\s-]/g, ''))) { Swal.fire({ icon: 'error', title: 'No. HP tidak valid', text: 'Contoh: 081234567890' }); return; }
 
-        let targetKey = editAlamatKey ? editAlamatKey : 'ALM-' + Date.now();
-
-        let payload = {
-            id_alamat: targetKey,
-            label: label,
-            penerima: penerima,
-            hp: document.getElementById('fa-hp').value.trim(),
-            provinsi: document.getElementById('fa-prov').value.trim(),
-            kota: document.getElementById('fa-kota').value.trim(),
-            kecamatan: document.getElementById('fa-kec').value.trim(),
-            desa: document.getElementById('fa-desa').value.trim(),
-            kodePos: document.getElementById('fa-kodepos').value.trim(),
-            jalan: jalan,
-            gps: document.getElementById('fa-gps').value
+        const lanjutSimpan = () => {
+            const targetKey = editAlamatKey ? editAlamatKey : 'ALM-' + Date.now();
+            const nama = v('fa-jalan'), nomor = v('fa-nomor'), rt = v('fa-rt'), rw = v('fa-rw');
+            const payload = {
+                id_alamat: targetKey,
+                label: v('fa-label'),
+                penerima: v('fa-penerima'),
+                hp: v('fa-hp'),
+                provinsi: 'Jawa Tengah',
+                kota: v('fa-kota'),
+                kecamatan: v('fa-kec'),
+                desa: v('fa-desa'),
+                kodePos: v('fa-kodepos'),
+                namaJalan: nama,
+                nomorRumah: nomor,
+                rt: rt,
+                rw: rw,
+                patokan: v('fa-patokan'),
+                jalan: `${nama}, No. ${nomor}, RT ${rt}/RW ${rw}`,
+                gps: v('fa-gps')
+            };
+            if (!editAlamatKey) payload.isUtama = false;
+            database.ref(`users/${user.uid}/alamat_list/${targetKey}`).update(payload).then(() => {
+                Swal.fire({ icon: 'success', title: 'Alamat Tersimpan!', timer: 1200, showConfirmButton: false });
+                editAlamatKey = null;
+                bukaSubProfil('alamat');
+            });
         };
 
-        if (!editAlamatKey) payload.isUtama = false;
-
-        database.ref(`users/${user.uid}/alamat_list/${targetKey}`).update(payload).then(() => {
-            Swal.fire({ icon: 'success', title: 'Alamat Tersimpan!', timer: 1200, showConfirmButton: false });
-            editAlamatKey = null;
-            bukaSubProfil('alamat');
-        });
+        if (!v('fa-gps')) {
+            Swal.fire({
+                icon: 'warning', title: 'Belum ada titik peta',
+                html: 'Kurir mungkin butuh waktu lebih lama tanpa titik peta.<br>Pastikan <b>nomor rumah</b> dan <b>RT/RW</b> sudah benar.',
+                showCancelButton: true, confirmButtonText: 'Tetap simpan', cancelButtonText: 'Tandai di peta', confirmButtonColor: '#ff6b35'
+            }).then((r) => { if (r.isConfirmed) lanjutSimpan(); else bukaPetaPicker(); });
+        } else {
+            lanjutSimpan();
+        }
     }
 
     function hapusAlamat(key) {
@@ -1073,7 +1114,7 @@
         document.getElementById('map-modal').style.display = 'flex';
         setTimeout(() => {
             if (!mapObject) {
-                mapObject = L.map('map-container').setView([selectedLat, selectedLng], 15);
+                mapObject = L.map('map-container', { maxBounds: L.latLngBounds([-8.35, 108.45], [-5.65, 111.85]), maxBoundsViscosity: 1.0, minZoom: 8 }).setView([selectedLat, selectedLng], 15);
                 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mapObject);
                 mapMarker = L.marker([selectedLat, selectedLng], { draggable: true }).addTo(mapObject);
                 mapMarker.on('dragend', function () { updateMarkerPos(mapMarker.getLatLng().lat, mapMarker.getLatLng().lng); });
@@ -1081,10 +1122,45 @@
         }, 200);
     }
     function updateMarkerPos(lat, lng) { selectedLat = lat; selectedLng = lng; document.getElementById('map-selected-coords').innerText = `GPS: ${lat.toFixed(6)}, ${lng.toFixed(6)}`; }
-    function konfirmasiTitikPeta() {
-        let gpsString = `${selectedLat.toFixed(6)}, ${selectedLng.toFixed(6)}`;
+    function cocokKotaJateng(a) {
+        const norm = t => String(t || '').toLowerCase().replace(/^(kabupaten|kab\.?|kota)\s+/, '').trim();
+        const cari = (nama, tipe) => KOTA_JATENG.find(k => k.startsWith(tipe + ' ') && norm(k) === norm(nama));
+        if (a.city) { const k = cari(a.city, 'Kota'); if (k) return k; }
+        const kandidat = [a.county, a.regency, a.city, a.municipality].filter(Boolean);
+        for (const n of kandidat) { const k = cari(n, 'Kabupaten') || cari(n, 'Kota'); if (k) return k; }
+        return '';
+    }
+
+    async function konfirmasiTitikPeta() {
+        const lat = selectedLat, lng = selectedLng;
+        const gpsString = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+        Swal.fire({ title: 'Membaca alamat dari peta...', didOpen: () => Swal.showLoading(), allowOutsideClick: false });
+        let a = null;
+        try {
+            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&accept-language=id&zoom=18&lat=${lat}&lon=${lng}`);
+            const j = await res.json();
+            a = j.address || {};
+        } catch (e) { a = null; }
+
+        if (a && a.state && a.state !== 'Jawa Tengah') {
+            Swal.fire({ icon: 'error', title: 'Di luar Jawa Tengah', text: 'Titik ini berada di ' + a.state + '. Layanan hanya untuk wilayah Jawa Tengah.', confirmButtonColor: '#ff6b35' });
+            return;
+        }
+
         document.getElementById('fa-gps').value = gpsString;
-        document.getElementById('fa-gps-status').innerText = `✅ GPS: ${gpsString}`;
+        if (a) {
+            const kota = cocokKotaJateng(a);
+            const isi = (id, val) => { if (val) document.getElementById(id).value = val; };
+            if (kota) document.getElementById('fa-kota').value = kota;
+            isi('fa-kec', a.subdistrict || a.district || a.city_district || '');
+            isi('fa-desa', a.village || a.suburb || a.hamlet || '');
+            isi('fa-kodepos', a.postcode || '');
+            isi('fa-jalan', a.road || a.pedestrian || '');
+            if (!document.getElementById('fa-nomor').value) isi('fa-nomor', a.house_number || '');
+            document.getElementById('fa-prov').value = 'Jawa Tengah';
+        }
+        document.getElementById('fa-gps-status').innerText = a ? `✅ Titik peta tersimpan. Alamat diisi dari peta, cek lagi nomor rumah dan RT/RW.` : `✅ Titik peta tersimpan. Alamat tidak bisa dibaca otomatis, isi manual.`;
+        Swal.close();
         tutupPetaPicker();
     }
     function tutupPetaPicker() { document.getElementById('map-modal').style.display = 'none'; }
@@ -1342,5 +1418,5 @@
     });
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72aab00695ffdf6',t:'MTc5ODczNDYxNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72aab00695ffdf6',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72abea9db0cf9c8',t:'MTc5ODczNTQyMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72abea9db0cf9c8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>

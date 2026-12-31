@@ -215,6 +215,8 @@
         .tl-list b { color: var(--text-main); }
         .tl-item:first-child .tl-list { color: var(--text-main); }
 
+        </style>
+    <style id="tema-natal-css">
         /* ===== TEMA NATAL & TAHUN BARU ===== */
         :root { --xmas-red:#c8102e; --xmas-green:#0b7a3b; --xmas-gold:#f5c451; }
         body { background:
@@ -253,6 +255,9 @@
         .cat-btn { background: var(--card-bg) !important; color: var(--text-main) !important; border: 2px solid var(--border-color) !important; }
         .cat-btn.active { background: linear-gradient(135deg, var(--xmas-red), var(--xmas-green)) !important; color: #fff !important; border-color: var(--xmas-gold) !important; box-shadow: 0 6px 16px #0b7a3b55 !important; }
 
+        </style>
+    <style>
+        :root { --xmas-red:#c8102e; --xmas-green:#0b7a3b; --xmas-gold:#f5c451; }
         /* ----- Kartu menu: gambar | judul+harga | deskripsi | tombol ----- */
         .menu-grid { display: flex !important; flex-direction: column; gap: 12px !important; }
         .menu-card { display: flex !important; flex-direction: row !important; align-items: stretch; gap: 12px; padding: 10px !important; border-radius: 18px !important; border: 1px solid var(--border-color) !important; border-left: 4px solid var(--xmas-red) !important; background: var(--card-bg) !important; box-shadow: 0 6px 18px #0003 !important; transform: none !important; }
@@ -284,6 +289,20 @@
         .btn-checkout { background: #fff !important; color: var(--xmas-red) !important; box-shadow: none !important; }
 
         @media (max-width: 360px) { .menu-media { flex-basis: 82px; height: 82px; } }
+
+        /* ===== TEMA TAMBAHAN (Ramadhan / Idul Fitri) ===== */
+        body.tema-ramadhan .xmas-snow, body.tema-idulfitri .xmas-snow { display: none; }
+        body.tema-ramadhan #banner-wrapper .header, body.tema-idulfitri #banner-wrapper .header { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+        body.tema-ramadhan #banner-wrapper .header h1, body.tema-ramadhan #banner-wrapper .header p,
+        body.tema-idulfitri #banner-wrapper .header h1, body.tema-idulfitri #banner-wrapper .header p { display: none; }
+        body.tema-ramadhan #banner-wrapper, body.tema-idulfitri #banner-wrapper { background: transparent; }
+        body.tema-ramadhan #banner-gif, body.tema-idulfitri #banner-gif { display: none !important; }
+        body.tema-ramadhan .cart-bar { background: #16213f !important; border: 1px solid #f0b445 !important; }
+        body.tema-ramadhan .cart-bar #cart-total { color: #f8cf6a !important; }
+        body.tema-ramadhan .btn-checkout { background: #16213f !important; color: #f8cf6a !important; border: 2px solid #f0b445 !important; box-shadow: none !important; }
+        body.tema-idulfitri .cart-bar { background: #0d4a34 !important; border: 1px solid #e2b23c !important; }
+        body.tema-idulfitri .cart-bar #cart-total { color: #f6cf65 !important; }
+        body.tema-idulfitri .btn-checkout { background: #0d4a34 !important; color: #f6cf65 !important; border: 2px solid #e2b23c !important; box-shadow: none !important; }
 
         /* ===== PROFIL PELANGGAN (baru) ===== */
         #modal-profil { background: var(--bg) !important; }
@@ -556,6 +575,29 @@
     };
     if (!firebase.apps.length) { firebase.initializeApp(firebaseConfig); }
     const database = firebase.database();
+
+// ===== TEMA TOKO (diatur dari dashboard admin) =====
+(function () {
+    const FILE_TEMA = { ramadhan: 'tema/tema-ramadhan.js', idulfitri: 'tema/tema-idulfitri.js' };
+    let temaAwal = null;
+    function pasangTema(t) {
+        const valid = ['natal', 'ramadhan', 'idulfitri'].includes(t) ? t : 'natal';
+        document.body.classList.remove('tema-natal', 'tema-ramadhan', 'tema-idulfitri');
+        document.body.classList.add('tema-' + valid);
+        const css = document.getElementById('tema-natal-css');
+        if (css) css.disabled = (valid !== 'natal');
+        if (valid !== 'natal') {
+            const s = document.createElement('script');
+            s.src = FILE_TEMA[valid];
+            document.body.appendChild(s);
+        }
+    }
+    database.ref('settings/tema_toko').on('value', (snap) => {
+        const t = snap.val() || 'natal';
+        if (temaAwal === null) { temaAwal = t; pasangTema(t); return; }
+        if (t !== temaAwal) location.reload();
+    });
+})();
     const auth = firebase.auth();
 
     const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
@@ -1317,6 +1359,6 @@
         else { img.removeAttribute('src'); img.style.opacity = '0'; wrap.classList.remove('has-gif'); }
     });
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a71f3af779f0900c',t:'MTc5ODYxNDY4NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a71f3af779f0900c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a729d92f6b89fdf4',t:'MTc5ODcyNjAyMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a729d92f6b89fdf4',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>

@@ -296,13 +296,43 @@
         body.tema-ramadhan #banner-wrapper .header h1, body.tema-ramadhan #banner-wrapper .header p,
         body.tema-idulfitri #banner-wrapper .header h1, body.tema-idulfitri #banner-wrapper .header p { display: none; }
         body.tema-ramadhan #banner-wrapper, body.tema-idulfitri #banner-wrapper { background: transparent; }
-        body.tema-ramadhan #banner-gif, body.tema-idulfitri #banner-gif { display: none !important; }
         body.tema-ramadhan .cart-bar { background: #16213f !important; border: 1px solid #f0b445 !important; }
         body.tema-ramadhan .cart-bar #cart-total { color: #f8cf6a !important; }
         body.tema-ramadhan .btn-checkout { background: #16213f !important; color: #f8cf6a !important; border: 2px solid #f0b445 !important; box-shadow: none !important; }
         body.tema-idulfitri .cart-bar { background: #0d4a34 !important; border: 1px solid #e2b23c !important; }
         body.tema-idulfitri .cart-bar #cart-total { color: #f6cf65 !important; }
         body.tema-idulfitri .btn-checkout { background: #0d4a34 !important; color: #f6cf65 !important; border: 2px solid #e2b23c !important; box-shadow: none !important; }
+
+        /* ----- Aksen tema Ramadhan & Idul Fitri (mengikuti gaya tema Natal) ----- */
+        body.tema-ramadhan { --t-a:#f0b445; --t-b:#16213f; --t-c:#f8cf6a; --t-d:#2a3f6e; }
+        body.tema-idulfitri { --t-a:#e2b23c; --t-b:#0d4a34; --t-c:#f6cf65; --t-d:#1d6b4c; }
+        body.tema-ramadhan { background: radial-gradient(circle at 20% 0%, #f0b44518 0 1px, transparent 2px) 0 0/26px 26px, linear-gradient(180deg, #0c1528 0%, #0a1020 100%) !important; color:#fdf3d6; }
+        body.tema-idulfitri { background: radial-gradient(circle at 20% 0%, #e2b23c18 0 1px, transparent 2px) 0 0/26px 26px, linear-gradient(180deg, #0b3326 0%, #081f18 100%) !important; color:#fff8e1; }
+        body.tema-ramadhan:not(.dark-mode) { background: radial-gradient(circle at 20% 0%, #f0b44530 0 1px, transparent 2px) 0 0/26px 26px, linear-gradient(180deg, #fdf6e3 0%, #f6ead0 100%) !important; color:#2a2440; }
+        body.tema-idulfitri:not(.dark-mode) { background: radial-gradient(circle at 20% 0%, #0d4a3426 0 1px, transparent 2px) 0 0/26px 26px, linear-gradient(180deg, #fbf8ea 0%, #f1ecd3 100%) !important; color:#1d2b22; }
+        body.tema-ramadhan, body.tema-idulfitri { --bg: var(--t-b); }
+        .container { position: relative; z-index: 1; }
+
+        .tema-deco { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+        .tema-deco span { position: absolute; top: -24px; color: var(--t-a); animation: temaFall linear infinite; }
+        @keyframes temaFall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        body.tema-ramadhan .top-navbar, body.tema-idulfitri .top-navbar { background: linear-gradient(90deg, var(--t-b), var(--t-d) 55%, var(--t-b)) !important; border: 2px solid var(--t-a) !important; border-radius: 16px !important; box-shadow: 0 6px 20px #0006 !important; }
+        body.tema-ramadhan .top-navbar .brand-logo, body.tema-idulfitri .top-navbar .brand-logo { color: var(--t-c) !important; }
+        body.tema-ramadhan .top-navbar .brand-logo i, body.tema-idulfitri .top-navbar .brand-logo i { color: var(--t-a) !important; }
+        body.tema-ramadhan .hamburger-btn, body.tema-idulfitri .hamburger-btn { background: #ffffff1f !important; color: var(--t-c) !important; border: 1px solid var(--t-a) !important; }
+
+        body.tema-ramadhan #banner-wrapper, body.tema-idulfitri #banner-wrapper { border: 2px solid var(--t-a); box-shadow: 0 10px 30px #0008; }
+        body.tema-ramadhan #banner-wrapper::after, body.tema-idulfitri #banner-wrapper::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; z-index: 2; pointer-events: none; background: radial-gradient(circle, var(--t-a) 3px, transparent 3.5px) 0 0/22px 10px repeat-x; }
+
+        body.tema-ramadhan #cari-menu, body.tema-idulfitri #cari-menu { border: 2px solid var(--t-a) !important; }
+        body.tema-ramadhan #cari-menu:focus, body.tema-idulfitri #cari-menu:focus { outline: none; box-shadow: 0 0 0 3px #f0b44455 !important; }
+        body.tema-ramadhan .cari-wrap::before, body.tema-idulfitri .cari-wrap::before { color: var(--t-a) !important; }
+
+        body.tema-ramadhan .cat-btn.active, body.tema-idulfitri .cat-btn.active { background: linear-gradient(135deg, var(--t-b), var(--t-d)) !important; color: var(--t-c) !important; border: 2px solid var(--t-a) !important; box-shadow: 0 6px 16px #0006 !important; }
+
+        body.tema-ramadhan .menu-card, body.tema-idulfitri .menu-card { border-left-color: var(--t-a) !important; border-top: 1px solid var(--t-a) !important; border-right: 1px solid var(--t-a) !important; border-bottom: 1px solid var(--t-a) !important; }
+        body.tema-ramadhan .menu-card, body.tema-idulfitri .menu-card { box-shadow: 0 8px 22px #0006; }
 
         /* ===== PROFIL PELANGGAN (baru) ===== */
         #modal-profil { background: var(--bg) !important; }
@@ -586,7 +616,23 @@
         document.body.classList.add('tema-' + valid);
         const css = document.getElementById('tema-natal-css');
         if (css) css.disabled = (valid !== 'natal');
+        document.querySelectorAll('.tema-deco').forEach(el => el.remove());
         if (valid !== 'natal') {
+            const wrap = document.createElement('div');
+            wrap.className = 'tema-deco';
+            wrap.setAttribute('aria-hidden', 'true');
+            const simbol = valid === 'ramadhan' ? ['\u2726', '\u262A', '\u2605', '\u2727'] : ['\u273F', '\u2740', '\u2726', '\u2727'];
+            for (let i = 0; i < 18; i++) {
+                const sp = document.createElement('span');
+                sp.textContent = simbol[i % simbol.length];
+                sp.style.left = (Math.random() * 100).toFixed(1) + '%';
+                sp.style.fontSize = (9 + Math.random() * 10).toFixed(0) + 'px';
+                sp.style.animationDuration = (9 + Math.random() * 9).toFixed(1) + 's';
+                sp.style.animationDelay = (-Math.random() * 18).toFixed(1) + 's';
+                sp.style.opacity = (0.4 + Math.random() * 0.4).toFixed(2);
+                wrap.appendChild(sp);
+            }
+            document.body.appendChild(wrap);
             const s = document.createElement('script');
             s.src = FILE_TEMA[valid];
             document.body.appendChild(s);
@@ -1359,6 +1405,6 @@
         else { img.removeAttribute('src'); img.style.opacity = '0'; wrap.classList.remove('has-gif'); }
     });
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a729d92f6b89fdf4',t:'MTc5ODcyNjAyMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a729d92f6b89fdf4',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a729f30efad95545',t:'MTc5ODcyNzA4Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a729f30efad95545',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>

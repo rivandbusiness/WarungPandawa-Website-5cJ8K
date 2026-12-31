@@ -8,10 +8,14 @@
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="rc-qr.js"></script>
 <style>
     :root { --a:#f5c451; --b:#c8102e; --c:#0b7a3b; --txt:#2a1d17; --sub:#7a6a5f; --bgtop:#fff4e6; --bgbot:#f7efe2; --head:linear-gradient(135deg,#a00d24,#c8102e 45%,#0b7a3b); --card:#ffffff; --line:#ecd9c4; --onhead:#fff6dc; }
     body.tema-ramadhan { --a:#f0b445; --b:#16213f; --c:#2a3f6e; --bgtop:#fdf6e3; --bgbot:#f6ead0; --head:linear-gradient(135deg,#16213f,#2a3f6e); --line:#ecd9b0; --onhead:#fdf3d6; }
     body.tema-idulfitri { --a:#e2b23c; --b:#0d4a34; --c:#1d6b4c; --bgtop:#fbf8ea; --bgbot:#f1ecd3; --head:linear-gradient(135deg,#0d4a34,#1d6b4c); --line:#e4d9ae; --onhead:#fff8e1; }
+        body.tema-iduladha { --a:#d9a441; --b:#0e4d3c; --c:#1f6b58; --bgtop:#fbf5ea; --bgbot:#f3e8d2; --head:linear-gradient(135deg,#0e4d3c,#1f6b58); --line:#e6d3ae; --onhead:#fff7e6; }
     * { box-sizing: border-box; }
     body { margin:0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; color: var(--txt); min-height:100vh; background: linear-gradient(180deg, var(--bgtop), var(--bgbot)); padding-bottom: 110px; }
     .wrap { max-width: 480px; margin: 0 auto; padding: 14px 14px 0; }
@@ -113,6 +117,14 @@
             <div class="big"><i class="fa-solid fa-check"></i></div>
             <h2 style="justify-content:center;">Pesanan terkirim!</h2>
             <p class="muted">ID pesanan: <code id="sukses-id"></code></p>
+            <div id="sukses-status" class="info" style="margin-top:12px; font-weight:800;">Status: Menunggu Respon</div>
+            <div id="sukses-meja" style="display:none; margin-top:10px;"></div>
+            <div class="info" style="margin-top:12px;">
+                <b>Barcode check-in</b><br>
+                <span class="muted" style="font-size:12px;">Tunjukkan ke kasir di restoran. Jangan bagikan barcode ini ke siapa pun.</span>
+                <div id="sukses-qr" style="display:flex; justify-content:center; margin:12px 0; background:#fff; padding:10px; border-radius:12px;"></div>
+            </div>
+            <button class="btn" onclick="unduhInvoiceSukses()" style="margin-top:8px;"><i class="fa-solid fa-file-pdf"></i> Unduh Invoice (PDF)</button>
             <div class="info" id="sukses-info" style="text-align:left; margin-top:12px;"></div>
             <p class="muted" style="margin-top:12px;">Status pesanan bisa dilihat di Profil &gt; Riwayat Pesanan.</p>
             <a class="btn" href="index.html" style="margin-top:8px;">Kembali ke menu</a>
@@ -145,7 +157,8 @@
     const TEKS_TEMA = {
         natal: 'Selamat Natal & Tahun Baru!',
         ramadhan: 'Ramadhan Mubarak 1448 H',
-        idulfitri: 'Selamat Hari Raya Idul Fitri 1448 H'
+        idulfitri: 'Selamat Hari Raya Idul Fitri 1448 H',
+        iduladha: 'Selamat Hari Raya Idul Adha 1448 H'
     };
     const INFO_METODE = {
         'QRIS / E-Wallet (Gopay/OVO/Dana)': 'Scan QRIS setelah pesanan dikirim. Mendukung Gopay, OVO, Dana, ShopeePay dan Mobile Banking.',
@@ -253,7 +266,7 @@
 
         sedangKirim = true; setTombol(false);
         const cekStok = ids.map(id => database.ref('daftar_menu/' + id + '/stok').once('value').then(s => ({ id, stok: s.val() })));
-        Promise.all(cekStok).then((hasil) => {
+        Promise.all(cekStok).then(async (hasil) => {
             const kurang = hasil.find(h => h.stok !== null && h.stok !== undefined && Number(h.stok) < Number(keranjang[h.id].qty));
             if (kurang) throw new Error('Stok "' + keranjang[kurang.id].nama + '" tidak cukup. Silakan ubah jumlahnya.');
 
@@ -275,9 +288,15 @@
                 pembayaran: 'Belum Bayar (Pending)',
                 status: 'Menunggu Respon',
                 alamat: `${a.jalan}, ${a.desa} (${a.penerima} - ${a.hp})`,
-                waktu: Date.now()
+                waktu: Date.now(),
+                qr_used: false
             };
-            return database.ref().update(updates).then(() => database.ref('pesanan/' + orderId).set(payload)).then(() => payload);
+            const token = RC.randomToken();
+            payload.qr_hash = await RC.sha256Hex(token);
+            return database.ref().update(updates)
+                .then(() => database.ref('pesanan/' + orderId).set(payload))
+                .then(() => database.ref('users/' + user.uid + '/qr/' + orderId).set({ token: token }))
+                .then(() => Object.assign({}, payload, { token: token }));
         }).then((payload) => {
             localStorage.removeItem('rc_keranjang');
             keranjang = {};
@@ -288,7 +307,34 @@
         });
     }
 
+    let pesananAktifId = null, pesananAktifInvoice = null;
+
+    function unduhInvoiceSukses() { if (pesananAktifInvoice) RC.unduhInvoice(pesananAktifInvoice); }
+
+    function pasangStatusLive(id) {
+        database.ref('pesanan/' + id).on('value', (snap) => {
+            const o = snap.val();
+            if (!o) return;
+            pesananAktifInvoice = o;
+            const el = document.getElementById('sukses-status');
+            el.innerText = 'Status: ' + (o.status === 'Diantar' && o.meja ? 'Diantar ke Meja ' + o.meja : o.status);
+            const elMeja = document.getElementById('sukses-meja');
+            if (o.meja) {
+                elMeja.style.display = 'block';
+                elMeja.innerHTML = `<div class="info" style="text-align:center;"><b>Kartu Meja</b><div style="font-size:28px; font-weight:800; color:var(--b);">Meja ${o.meja}</div></div>`;
+            }
+            if (o.qr_used || o.status === 'Selesai') document.getElementById('sukses-qr').innerHTML = '<span class="muted">Barcode sudah dipakai.</span>';
+        });
+    }
+
     function tampilSukses(p) {
+        pesananAktifId = p.id;
+        if (p.token) {
+            const box = document.getElementById('sukses-qr');
+            box.innerHTML = '';
+            new QRCode(box, { text: 'RC|' + p.id + '|' + p.token, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M });
+        }
+        pasangStatusLive(p.id);
         document.getElementById('card-ringkasan').classList.add('hidden');
         document.getElementById('card-alamat').classList.add('hidden');
         document.getElementById('card-metode').classList.add('hidden');
@@ -301,7 +347,7 @@
 
     // Tema toko (sama dengan halaman pembeli)
     database.ref('settings/tema_toko').once('value', (snap) => {
-        const t = ['natal', 'ramadhan', 'idulfitri'].includes(snap.val()) ? snap.val() : 'natal';
+        const t = ['natal', 'ramadhan', 'idulfitri', 'iduladha'].includes(snap.val()) ? snap.val() : 'natal';
         document.body.classList.add('tema-' + t);
         document.getElementById('sub-tema').innerText = TEKS_TEMA[t];
     });
@@ -309,6 +355,6 @@
     renderRingkasan();
     renderMetode();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72aab60cd94fdf6',t:'MTc5ODczNDYzMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72aab60cd94fdf6',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72b361bac76ce02',t:'MTc5ODc0MDMxNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72b361bac76ce02',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

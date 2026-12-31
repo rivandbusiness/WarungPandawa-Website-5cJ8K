@@ -215,7 +215,34 @@
         .tl-list b { color: var(--text-main); }
         .tl-item:first-child .tl-list { color: var(--text-main); }
 
-        </style>
+        
+        /* ===== Peta pilih titik (modern) ===== */
+        :root { --t-a:#f5c451; --t-b:#c8102e; --t-c:#fff6dc; --t-d:#0b7a3b; }
+        #map-modal { position: fixed; inset: 0; z-index: 2000; display: none; background: #dfe7ee; overflow: hidden; }
+        #map-container { position: absolute; inset: 0; }
+        .leaflet-bottom { bottom: 210px !important; }
+        .leaflet-control-attribution { font-size: 9px !important; background: #ffffffb3 !important; }
+        .mp-top { position: absolute; top: 12px; left: 12px; right: 12px; z-index: 500; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; background: linear-gradient(90deg, var(--t-b), var(--t-d)); color: var(--t-c); border: 1px solid var(--t-a); box-shadow: 0 8px 24px #0004; }
+        .mp-title { font-weight: 800; font-size: 15px; flex: 1; }
+        .mp-title i { color: var(--t-a); }
+        .mp-icon { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--t-a); background: #ffffff1f; color: var(--t-c); cursor: pointer; }
+        .mp-pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); z-index: 400; pointer-events: none; font-size: 42px; color: var(--t-b); text-shadow: 0 0 0 2px #fff, 0 6px 14px #0005; }
+        .mp-pin::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 6px; transform: translateX(-50%); background: #0004; border-radius: 50%; filter: blur(1px); }
+        .mp-me { position: absolute; right: 14px; bottom: 262px; z-index: 500; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--t-a); background: var(--t-b); color: var(--t-c); font-size: 18px; box-shadow: 0 6px 16px #0004; cursor: pointer; }
+        .mp-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 500; background: var(--card-bg); color: var(--text-main); border-radius: 24px 24px 0 0; padding: 16px 18px 20px; box-shadow: 0 -10px 30px #0004; border-top: 3px solid var(--t-a); }
+        .mp-label { font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--text-sub); }
+        .mp-addr { font-size: 15px; font-weight: 700; margin: 4px 0 2px; line-height: 1.35; }
+        .mp-coords { font-size: 11px; color: var(--text-sub); margin-bottom: 10px; }
+        .mp-warn { background: #fee2e2; color: #b91c1c; border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+        .mp-btn { width: 100%; padding: 13px; border-radius: 999px; border: 2px solid var(--t-a); background: linear-gradient(135deg, var(--t-b), var(--t-d)); color: var(--t-c); font-weight: 800; font-size: 15px; cursor: pointer; }
+        .mp-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+        /* Form alamat ikut tema */
+        #sec-form-alamat-baru h3 { color: var(--t-b) !important; }
+        #sec-form-alamat-baru .checkout-input:focus { outline: none; border-color: var(--t-a) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--t-a) 30%, transparent); }
+        #sec-form-alamat-baru button[onclick="bukaPetaPicker()"] { background: linear-gradient(135deg, var(--t-b), var(--t-d)) !important; color: var(--t-c) !important; border: 1px solid var(--t-a) !important; border-radius: 999px !important; }
+        #sec-form-alamat-baru button[style*="background:var(--primary)"] { background: linear-gradient(135deg, var(--t-b), var(--t-d)) !important; color: var(--t-c) !important; border: 2px solid var(--t-a) !important; border-radius: 999px !important; }
+</style>
     <style id="tema-natal-css">
         /* ===== TEMA NATAL & TAHUN BARU ===== */
         :root { --xmas-red:#c8102e; --xmas-green:#0b7a3b; --xmas-gold:#f5c451; }
@@ -629,14 +656,19 @@
 
 <!-- Modal Map Picker -->
 <div id="map-modal">
-    <div style="background:var(--secondary); color:white; padding:14px 16px; display:flex; justify-content:space-between; align-items:center;">
-        <strong style="font-size:14px;"><i class="fa-solid fa-location-dot"></i> Geser Pin Untuk Lokasi GPS</strong>
-        <button onclick="tutupPetaPicker()" style="background:none; border:none; color:white; font-size:18px; cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
-    </div>
     <div id="map-container"></div>
-    <div style="padding:15px; background:var(--card-bg); border-top:1px solid var(--border-color); text-align:center;">
-        <div id="map-selected-coords" style="font-size:12px; font-weight:bold; color:var(--text-sub); margin-bottom:10px;">Mencari lokasi...</div>
-        <button onclick="konfirmasiTitikPeta()" style="width:100%; background:var(--primary); color:white; border:none; padding:12px; border-radius:8px; font-weight:bold; font-size:14px; cursor:pointer;">Gunakan Titik Ini</button>
+    <div class="mp-top">
+        <button class="mp-icon" onclick="tutupPetaPicker()" aria-label="Kembali"><i class="fa-solid fa-arrow-left"></i></button>
+        <div class="mp-title"><i class="fa-solid fa-location-dot"></i> Pilih Titik Lokasi</div>
+    </div>
+    <div class="mp-pin"><i class="fa-solid fa-location-dot"></i></div>
+    <button class="mp-me" onclick="lokasiSaya()" aria-label="Lokasi saya"><i class="fa-solid fa-location-crosshairs"></i></button>
+    <div class="mp-sheet">
+        <div class="mp-label">Alamat pada titik ini</div>
+        <div id="map-addr" class="mp-addr">Geser peta untuk memilih lokasi...</div>
+        <div id="map-selected-coords" class="mp-coords"></div>
+        <div id="map-warn" class="mp-warn" style="display:none;"><i class="fa-solid fa-triangle-exclamation"></i> Titik ini di luar Jawa Tengah. Layanan hanya untuk Jawa Tengah.</div>
+        <button id="map-confirm" class="mp-btn" onclick="konfirmasiTitikPeta()" disabled>Gunakan Titik Ini</button>
     </div>
 </div>
 
@@ -1110,18 +1142,60 @@ const KOTA_JATENG = ["Kabupaten Cilacap", "Kabupaten Banyumas", "Kabupaten Purba
         });
     }
 
+    const JATENG_BOUNDS = [[-8.35, 108.45], [-5.65, 111.85]];
+    let mapTileLayer = null, mapLabelLayer = null, mapBacaTimer = null, mapAlamatTerakhir = null, mapSiapKonfirmasi = false;
+
+    function pasangTilePeta() {
+        if (mapTileLayer) mapObject.removeLayer(mapTileLayer);
+        if (mapLabelLayer) mapObject.removeLayer(mapLabelLayer);
+        mapLabelLayer = null;
+        const gelap = document.body.classList.contains('dark-mode');
+        const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+        const atribusi = 'Tiles &copy; Esri, OpenStreetMap contributors';
+        if (gelap) {
+            mapTileLayer = L.tileLayer(esri + 'World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: atribusi }).addTo(mapObject);
+            mapLabelLayer = L.tileLayer(esri + 'World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }).addTo(mapObject);
+        } else {
+            mapTileLayer = L.tileLayer(esri + 'World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: atribusi }).addTo(mapObject);
+        }
+    }
+
     function bukaPetaPicker() {
-        document.getElementById('map-modal').style.display = 'flex';
+        document.getElementById('map-modal').style.display = 'block';
         setTimeout(() => {
             if (!mapObject) {
-                mapObject = L.map('map-container', { maxBounds: L.latLngBounds([-8.35, 108.45], [-5.65, 111.85]), maxBoundsViscosity: 1.0, minZoom: 8 }).setView([selectedLat, selectedLng], 15);
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mapObject);
-                mapMarker = L.marker([selectedLat, selectedLng], { draggable: true }).addTo(mapObject);
-                mapMarker.on('dragend', function () { updateMarkerPos(mapMarker.getLatLng().lat, mapMarker.getLatLng().lng); });
+                mapObject = L.map('map-container', {
+                    zoomControl: false,
+                    maxBounds: L.latLngBounds(JATENG_BOUNDS[0], JATENG_BOUNDS[1]),
+                    maxBoundsViscosity: 1.0,
+                    minZoom: 8
+                }).setView([selectedLat, selectedLng], 16);
+                mapObject.on('movestart', () => { mapSiapKonfirmasi = false; setTombolPeta(false); });
+                mapObject.on('moveend', () => { const c = mapObject.getCenter(); updateMarkerPos(c.lat, c.lng); });
             }
-        }, 200);
+            mapObject.invalidateSize();
+            pasangTilePeta();
+            const c = mapObject.getCenter();
+            updateMarkerPos(c.lat, c.lng);
+        }, 150);
     }
-    function updateMarkerPos(lat, lng) { selectedLat = lat; selectedLng = lng; document.getElementById('map-selected-coords').innerText = `GPS: ${lat.toFixed(6)}, ${lng.toFixed(6)}`; }
+
+    function setTombolPeta(aktif) {
+        const b = document.getElementById('map-confirm');
+        if (b) b.disabled = !aktif;
+    }
+
+    function updateMarkerPos(lat, lng) {
+        selectedLat = lat; selectedLng = lng;
+        document.getElementById('map-selected-coords').innerText = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+        document.getElementById('map-addr').innerText = 'Membaca alamat...';
+        document.getElementById('map-warn').style.display = 'none';
+        mapAlamatTerakhir = null;
+        setTombolPeta(false);
+        clearTimeout(mapBacaTimer);
+        mapBacaTimer = setTimeout(() => bacaAlamatTitik(lat, lng), 500);
+    }
+
     function cocokKotaJateng(a) {
         const norm = t => String(t || '').toLowerCase().replace(/^(kabupaten|kab\.?|kota)\s+/, '').trim();
         const cari = (nama, tipe) => KOTA_JATENG.find(k => k.startsWith(tipe + ' ') && norm(k) === norm(nama));
@@ -1131,26 +1205,47 @@ const KOTA_JATENG = ["Kabupaten Cilacap", "Kabupaten Banyumas", "Kabupaten Purba
         return '';
     }
 
-    async function konfirmasiTitikPeta() {
-        const lat = selectedLat, lng = selectedLng;
-        const gpsString = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
-        Swal.fire({ title: 'Membaca alamat dari peta...', didOpen: () => Swal.showLoading(), allowOutsideClick: false });
-        let a = null;
+    async function bacaAlamatTitik(lat, lng) {
+        const elAddr = document.getElementById('map-addr');
         try {
             const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&accept-language=id&zoom=18&lat=${lat}&lon=${lng}`);
             const j = await res.json();
-            a = j.address || {};
-        } catch (e) { a = null; }
-
-        if (a && a.state && a.state !== 'Jawa Tengah') {
-            Swal.fire({ icon: 'error', title: 'Di luar Jawa Tengah', text: 'Titik ini berada di ' + a.state + '. Layanan hanya untuk wilayah Jawa Tengah.', confirmButtonColor: '#ff6b35' });
-            return;
+            const a = j.address || {};
+            if (a.state && a.state !== 'Jawa Tengah') {
+                elAddr.innerText = 'Di luar wilayah Jawa Tengah';
+                document.getElementById('map-warn').style.display = 'block';
+                mapAlamatTerakhir = null;
+                setTombolPeta(false);
+                return;
+            }
+            mapAlamatTerakhir = a;
+            const baris = [a.road || a.pedestrian || '', a.village || a.suburb || '', a.subdistrict || a.district || '', cocokKotaJateng(a) || a.county || a.city || ''].filter(Boolean);
+            elAddr.innerText = baris.length ? baris.join(', ') : 'Alamat tidak terbaca, tetap bisa dipakai';
+            setTombolPeta(true);
+        } catch (e) {
+            mapAlamatTerakhir = null;
+            elAddr.innerText = 'Alamat tidak terbaca, tetap bisa dipakai';
+            setTombolPeta(true);
         }
+    }
 
-        document.getElementById('fa-gps').value = gpsString;
+    function lokasiSaya() {
+        if (!navigator.geolocation) { Swal.fire('Tidak didukung', 'Browser tidak mendukung lokasi.', 'info'); return; }
+        navigator.geolocation.getCurrentPosition((pos) => {
+            const lat = pos.coords.latitude, lng = pos.coords.longitude;
+            const di = lat >= JATENG_BOUNDS[0][0] && lat <= JATENG_BOUNDS[1][0] && lng >= JATENG_BOUNDS[0][1] && lng <= JATENG_BOUNDS[1][1];
+            if (!di) { Swal.fire({ toast: true, position: 'top', icon: 'info', title: 'Lokasimu di luar Jawa Tengah', showConfirmButton: false, timer: 2500 }); return; }
+            mapObject.setView([lat, lng], 17);
+        }, () => Swal.fire({ toast: true, position: 'top', icon: 'warning', title: 'Izin lokasi ditolak', showConfirmButton: false, timer: 2500 }), { enableHighAccuracy: true, timeout: 10000 });
+    }
+
+    function konfirmasiTitikPeta() {
+        const lat = selectedLat, lng = selectedLng;
+        const a = mapAlamatTerakhir;
+        document.getElementById('fa-gps').value = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
         if (a) {
-            const kota = cocokKotaJateng(a);
             const isi = (id, val) => { if (val) document.getElementById(id).value = val; };
+            const kota = cocokKotaJateng(a);
             if (kota) document.getElementById('fa-kota').value = kota;
             isi('fa-kec', a.subdistrict || a.district || a.city_district || '');
             isi('fa-desa', a.village || a.suburb || a.hamlet || '');
@@ -1159,10 +1254,12 @@ const KOTA_JATENG = ["Kabupaten Cilacap", "Kabupaten Banyumas", "Kabupaten Purba
             if (!document.getElementById('fa-nomor').value) isi('fa-nomor', a.house_number || '');
             document.getElementById('fa-prov').value = 'Jawa Tengah';
         }
-        document.getElementById('fa-gps-status').innerText = a ? `✅ Titik peta tersimpan. Alamat diisi dari peta, cek lagi nomor rumah dan RT/RW.` : `✅ Titik peta tersimpan. Alamat tidak bisa dibaca otomatis, isi manual.`;
-        Swal.close();
+        document.getElementById('fa-gps-status').innerText = a
+            ? '✅ Titik peta tersimpan. Alamat diisi dari peta, cek lagi nomor rumah dan RT/RW.'
+            : '✅ Titik peta tersimpan. Alamat tidak terbaca otomatis, isi manual.';
         tutupPetaPicker();
     }
+
     function tutupPetaPicker() { document.getElementById('map-modal').style.display = 'none'; }
 
     function konfirmasiLogout() { auth.signOut().then(() => tutupModalProfil()); }
@@ -1417,6 +1514,6 @@ const KOTA_JATENG = ["Kabupaten Cilacap", "Kabupaten Banyumas", "Kabupaten Purba
         else { img.removeAttribute('src'); img.style.opacity = '0'; wrap.classList.remove('has-gif'); }
     });
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72abea9db0cf9c8',t:'MTc5ODczNTQyMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72abea9db0cf9c8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72ae6603e1eb2f4',t:'MTc5ODczNzA0OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72ae6603e1eb2f4',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>

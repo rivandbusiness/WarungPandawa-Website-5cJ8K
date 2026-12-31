@@ -16,6 +16,7 @@
     body.tema-ramadhan { --a:#f0b445; --b:#16213f; --c:#2a3f6e; --bgtop:#fdf6e3; --bgbot:#f6ead0; --head:linear-gradient(135deg,#16213f,#2a3f6e); --line:#ecd9b0; --onhead:#fdf3d6; }
     body.tema-idulfitri { --a:#e2b23c; --b:#0d4a34; --c:#1d6b4c; --bgtop:#fbf8ea; --bgbot:#f1ecd3; --head:linear-gradient(135deg,#0d4a34,#1d6b4c); --line:#e4d9ae; --onhead:#fff8e1; }
         body.tema-iduladha { --a:#d9a441; --b:#0e4d3c; --c:#1f6b58; --bgtop:#fbf5ea; --bgbot:#f3e8d2; --head:linear-gradient(135deg,#0e4d3c,#1f6b58); --line:#e6d3ae; --onhead:#fff7e6; }
+        body.tema-imlek { --a:#f2c14e; --b:#7d1414; --c:#b8241c; --bgtop:#fdf3e4; --bgbot:#f7e6d2; --head:linear-gradient(135deg,#7d1414,#b8241c); --line:#ecc4a0; --onhead:#fff3e0; }
     * { box-sizing: border-box; }
     body { margin:0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; color: var(--txt); min-height:100vh; background: linear-gradient(180deg, var(--bgtop), var(--bgbot)); padding-bottom: 110px; }
     .wrap { max-width: 480px; margin: 0 auto; padding: 14px 14px 0; }
@@ -158,7 +159,8 @@
         natal: 'Selamat Natal & Tahun Baru!',
         ramadhan: 'Ramadhan Mubarak 1448 H',
         idulfitri: 'Selamat Hari Raya Idul Fitri 1448 H',
-        iduladha: 'Selamat Hari Raya Idul Adha 1448 H'
+        iduladha: 'Selamat Hari Raya Idul Adha 1448 H',
+        imlek: 'Selamat Tahun Baru Imlek 2578'
     };
     const INFO_METODE = {
         'QRIS / E-Wallet (Gopay/OVO/Dana)': 'Scan QRIS setelah pesanan dikirim. Mendukung Gopay, OVO, Dana, ShopeePay dan Mobile Banking.',
@@ -347,7 +349,7 @@
 
     // Tema toko (sama dengan halaman pembeli)
     database.ref('settings/tema_toko').once('value', (snap) => {
-        const t = ['natal', 'ramadhan', 'idulfitri', 'iduladha'].includes(snap.val()) ? snap.val() : 'natal';
+        const t = ['natal', 'ramadhan', 'idulfitri', 'iduladha', 'imlek'].includes(snap.val()) ? snap.val() : 'natal';
         document.body.classList.add('tema-' + t);
         document.getElementById('sub-tema').innerText = TEKS_TEMA[t];
     });
@@ -355,6 +357,5 @@
     renderRingkasan();
     renderMetode();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72b361bac76ce02',t:'MTc5ODc0MDMxNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72b361bac76ce02',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72b5c34d947fd6d',t:'MTc5ODc0MTg3NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72b5c34d947fd6d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
